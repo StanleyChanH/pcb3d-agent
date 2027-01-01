@@ -78,7 +78,8 @@ def main(argv: list[str] | None = None) -> int:
                     "name": p.name,
                     "role": p.role,
                     "files": {k: str(v.relative_to(Path.cwd()).as_posix()) if v.is_absolute() else v.name for k, v in files.items()},
-                    "file_paths": {k: str(v) for k, v in files.items()},
+                    # POSIX separators so the manifest resolves on every OS (the build host may be Windows)
+                    "file_paths": {k: Path(v).as_posix() for k, v in files.items()},
                     "bbox_mm": {"min": [round(bb[0], 3), round(bb[1], 3), round(bb[2], 3)], "max": [round(bb[3], 3), round(bb[4], 3), round(bb[5], 3)]},
                     "size_mm": [round(bb[3] - bb[0], 3), round(bb[4] - bb[1], 3), round(bb[5] - bb[2], 3)],
                     "volume_mm3": round(vol, 1),

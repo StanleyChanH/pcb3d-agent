@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "file": "examples\\blink\\hardware\\fab\\blink_Gerber.zip",
+  "file": "hardware\\fab\\blink_Gerber.zip",
   "profile": "standard_2layer",
   "files": [
     "Gerber_TopLayer.GTL",

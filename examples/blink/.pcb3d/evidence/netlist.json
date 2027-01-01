@@ -1,13 +1,13 @@
 {
   "ok": true,
-  "file": "examples\\blink\\hardware\\exports\\netlist.net",
+  "file": "hardware\\exports\\netlist.net",
   "components": 5,
   "nets": 5,
   "dangling_nets": [],
   "missing_nets": [],
   "unexpected_nets": [],
   "pin_mismatches": [],
-  "expectation": "examples/blink/docs/spec-nets.json",
+  "expectation": "docs/spec-nets.json",
   "net_pins": {
     "GND": [
       "D1-2",

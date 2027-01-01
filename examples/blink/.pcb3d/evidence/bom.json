@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "file": "examples\\blink\\hardware\\fab\\blink_BOM.xlsx",
+  "file": "hardware\\fab\\blink_BOM.xlsx",
   "rows": 4,
   "missing_lcsc": [],
   "pseudo_lcsc": [],

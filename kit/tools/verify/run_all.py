@@ -222,8 +222,12 @@ def main(argv=None) -> int:
                 gates["enclosure"] = {"ok": False, "error": {"code": "ENCLOSURE-DEPS", "message": f"build123d/trimesh import failed ({cf_err or cm_err}); run via `uv run --project .pcb3d/kit` or `pcb3d verify`"}}
             else:
                 m = json.loads(manifest.read_text(encoding="utf-8"))
-                build_dir = root / "enclosure" / "build"
-                rel = lambda p: (root / p) if not Path(p).is_absolute() else Path(p)  # noqa: E731
+
+                def rel(p):
+                    # manifest paths are POSIX; old manifests may still carry backslashes from Windows
+                    p = str(p).replace("\\", "/")
+                    return Path(p) if Path(p).is_absolute() else (root / p)
+
                 stls = [rel(p["file_paths"]["stl"]) for p in m.get("parts", []) if "stl" in p.get("file_paths", {})]
                 steps = [rel(p["file_paths"]["step"]) for p in m.get("parts", []) if "step" in p.get("file_paths", {})]
                 mesh = _run(cm, [str(s) for s in stls] + ["--manifest", str(manifest), "--rules", str(fdm_rules), "--out", str(root / "enclosure" / "checks" / "mesh.json")]) if stls else {"ok": False, "error": {"code": "NO_STL", "message": "manifest lists no STL files"}}

@@ -1,7 +1,7 @@
 {
   "ok": true,
-  "cpl": "examples/blink/hardware/fab/blink_CPL.xlsx",
-  "bom": "examples/blink/hardware/fab/blink_BOM.xlsx",
+  "cpl": "hardware/fab/blink_CPL.xlsx",
+  "bom": "hardware/fab/blink_BOM.xlsx",
   "rows": 5,
   "designators": 5,
   "missing_designators": [],

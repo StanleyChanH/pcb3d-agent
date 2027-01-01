@@ -1,7 +1,7 @@
 {
   "schema": "pcb3d/kit-manifest.v1",
   "kit_version": "0.1.0",
-  "generated_at": "2027-01-01T16:36:19.682Z",
+  "generated_at": "2027-01-01T16:38:20.517Z",
   "kit_root": "../..",
   "files": {
     ".pcb3d/kit/.python-version": {
@@ -115,7 +115,7 @@
       "source_path": "kit/tools/calc/voltage_divider.py"
     },
     ".pcb3d/kit/tools/enclosure/build.py": {
-      "sha256": "92598625683fc1d9f79551c35ef5c0af09cc5b81fbc2f95b66257a7a70ee1f20",
+      "sha256": "e378e0a055180f1626df45cfa0aa91196f8598b3fbd67f3b17cb5ba881b6af5f",
       "source": "kit",
       "source_path": "kit/tools/enclosure/build.py"
     },
@@ -370,7 +370,7 @@
       "source_path": "kit/tools/verify/netlist_check.py"
     },
     ".pcb3d/kit/tools/verify/run_all.py": {
-      "sha256": "dcd808aade0b03b31cb6707e238e0d201eb7745a082801faeb2f3194b24d4bc9",
+      "sha256": "07cca9b865f0e6e9714daf0140c9418d69fca5b4148b0ec29be81c00ce09402f",
       "source": "kit",
       "source_path": "kit/tools/verify/run_all.py"
     },

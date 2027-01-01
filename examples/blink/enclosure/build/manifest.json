@@ -1,6 +1,6 @@
 {
   "schema": "pcb3d/enclosure-manifest.v1",
-  "generated_at": "2027-01-01T15:50:45Z",
+  "generated_at": "2027-01-01T16:38:34Z",
   "board": "enclosure/board.json",
   "design": "enclosure/design.yaml",
   "style": "box_lid",
@@ -18,8 +18,8 @@
         "stl": "body.stl"
       },
       "file_paths": {
-        "step": "enclosure\\build\\body.step",
-        "stl": "enclosure\\build\\body.stl"
+        "step": "enclosure/build/body.step",
+        "stl": "enclosure/build/body.stl"
       },
       "bbox_mm": {
         "min": [
@@ -89,8 +89,8 @@
         "stl": "lid.stl"
       },
       "file_paths": {
-        "step": "enclosure\\build\\lid.step",
-        "stl": "enclosure\\build\\lid.stl"
+        "step": "enclosure/build/lid.step",
+        "stl": "enclosure/build/lid.stl"
       },
       "bbox_mm": {
         "min": [
