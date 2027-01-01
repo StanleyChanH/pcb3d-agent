@@ -46,6 +46,16 @@ def _fmt(text: str) -> tuple[int, int, str]:
     return lead, dec, unit
 
 
+def _opt_float(v):
+    """Rule value → float or None (hand-edited YAML may hold a string)."""
+    if v is None or isinstance(v, bool):
+        return None
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        return None
+
+
 def parse_gerber(text: str) -> dict:
     """Return apertures {dcode: {type,size_mm,dims_mm}}, draw segments, flashes, extents (mm)."""
     lead, dec, unit = _fmt(text)
@@ -301,7 +311,7 @@ def main(argv=None) -> int:
     rules = load_rules(a.rules)
     profile_name = a.profile or rules.get("default_profile") or "standard_2layer"
     lim = profile_limits(rules, profile_name)
-    hole_edge_min = float((rules.get("board") or {}).get("hole_to_edge_mm") or 0.3)
+    hole_edge_min = _opt_float((rules.get("board") or {}).get("hole_to_edge_mm")) or 0.3
     problems, notes = [], []
     layers: dict[str, dict] = {}
     drills: list[dict] = []
@@ -454,8 +464,9 @@ def main(argv=None) -> int:
     if ring_items:
         worst = min(ring_items, key=lambda r: r["ring_mm"])
         rings = {"min_mm": worst["ring_mm"], "item": worst, "count": len(ring_items), "limit_mm": None, "recommended_mm": None}
-        min_ring = (load_rules(a.rules).get("profiles") or {}).get(profile_name, {}).get("min_annular_ring_mm") if load_rules(a.rules) else None
-        rec_ring = (load_rules(a.rules).get("profiles") or {}).get(profile_name, {}).get("recommended_annular_ring_mm") if load_rules(a.rules) else None
+        prof_rules = (rules.get("profiles") or {}).get(profile_name) or {}
+        min_ring = _opt_float(prof_rules.get("min_annular_ring_mm"))
+        rec_ring = _opt_float(prof_rules.get("recommended_annular_ring_mm"))
         rings["limit_mm"] = min_ring
         rings["recommended_mm"] = rec_ring
         if min_ring and worst["ring_mm"] < min_ring:

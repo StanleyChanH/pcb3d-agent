@@ -122,6 +122,92 @@ def parse_protel2(text: str) -> dict:
     return {"components": comps, "nets": nets}
 
 
+def _strip_comment(line: str) -> str:
+    """Drop a YAML `#` comment (a `#` preceded by whitespace, outside quotes)."""
+    out: list[str] = []
+    quote = None
+    prev_ws = True
+    for ch in line:
+        if quote:
+            out.append(ch)
+            if ch == quote:
+                quote = None
+            continue
+        if ch in "\"'":
+            quote = ch
+            out.append(ch)
+            prev_ws = False
+            continue
+        if ch == "#" and prev_ws:
+            break
+        out.append(ch)
+        prev_ws = ch.isspace()
+    return "".join(out).rstrip()
+
+
+def _parse_scalar(raw: str):
+    """YAML scalar subset: quoted strings, inline lists/maps, booleans, null, int, float."""
+    v = raw.strip()
+    if len(v) >= 2 and v[0] == v[-1] and v[0] in "\"'":
+        return v[1:-1]
+    if v.startswith("[") and v.endswith("]"):
+        inner = v[1:-1].strip()
+        return [_parse_scalar(x) for x in inner.split(",")] if inner else []
+    if v.startswith("{") and v.endswith("}"):
+        out = {}
+        for part in v[1:-1].split(","):
+            if ":" in part:
+                k, _, val = part.partition(":")
+                out[k.strip().strip("\"'")] = _parse_scalar(val)
+        return out
+    low = v.lower()
+    if low in ("true", "false"):
+        return low == "true"
+    if low in ("null", "~", ""):
+        return None
+    return _num(v)
+
+
+def parse_rules_fallback(text: str) -> dict:
+    """Stdlib-only reader for the machine-readable rule YAML (used when PyYAML is not installed).
+
+    Handles what the rule files use: nested mappings by indentation, scalars with inline comments,
+    inline lists `[a, b]` and inline maps `{k: v}`, quoted strings, and `>` / `|` block scalars
+    (their text is not kept — the verify gates only read numbers and short strings)."""
+    root: dict = {}
+    stack: list[tuple[int, dict]] = [(-1, root)]
+    block_indent: int | None = None
+    for raw in text.splitlines():
+        line = _strip_comment(raw)
+        if not line.strip():
+            continue
+        indent = len(line) - len(line.lstrip(" "))
+        if block_indent is not None:
+            if indent > block_indent:
+                continue
+            block_indent = None
+        stripped = line.strip()
+        if stripped.startswith("- "):
+            continue  # sequence items are not consumed by the verify gates
+        key, sep, val = stripped.partition(":")
+        if not sep:
+            continue
+        while stack and indent <= stack[-1][0]:
+            stack.pop()
+        parent = stack[-1][1]
+        key = key.strip().strip("\"'")
+        val = val.strip()
+        if val == "":
+            parent[key] = {}
+            stack.append((indent, parent[key]))
+        elif val in ("|", ">", "|-", ">-", "|+", ">+"):
+            parent[key] = ""
+            block_indent = indent
+        else:
+            parent[key] = _parse_scalar(val)
+    return root
+
+
 def load_rules(path: str | Path | None) -> dict:
     if not path or not Path(path).exists():
         return {}
@@ -131,23 +217,7 @@ def load_rules(path: str | Path | None) -> dict:
 
         return yaml.safe_load(text) or {}
     except Exception:
-        # minimal fallback: indentation-based "key: value"
-        root: dict = {}
-        stack: list[tuple[int, dict]] = [(-1, root)]
-        for line in text.splitlines():
-            if not line.strip() or line.lstrip().startswith("#"):
-                continue
-            indent = len(line) - len(line.lstrip())
-            key, _, val = line.strip().partition(":")
-            while stack and indent <= stack[-1][0]:
-                stack.pop()
-            parent = stack[-1][1]
-            if val.strip() == "":
-                parent[key] = {}
-                stack.append((indent, parent[key]))
-            else:
-                parent[key] = _num(val.strip().strip('"').strip("'"))
-        return root
+        return parse_rules_fallback(text)
 
 
 def _num(v: str):
@@ -158,6 +228,16 @@ def _num(v: str):
             return float(v)
         except ValueError:
             return v
+
+
+def _flt(v, default=None):
+    """Coerce a rule value to float (None when it is not numeric) — guards against hand-edited YAML."""
+    if v is None or isinstance(v, bool):
+        return default
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        return default
 
 
 def profile_limits(rules: dict, profile_name: str) -> dict:
@@ -171,7 +251,8 @@ def profile_limits(rules: dict, profile_name: str) -> dict:
     board = rules.get("board") or {}
     pb = prof.get("board") or {}
     cte = prof.get("copper_to_edge") or rules.get("copper_to_edge") or {}
-    th = prof.get("thickness_mm_options")
+    th_raw = prof.get("thickness_mm_options")
+    th = [_flt(t) for t in th_raw if _flt(t) is not None] if isinstance(th_raw, list) else None
     if "2layer" in profile_name:
         max_layers = 2
     elif prof:
@@ -179,15 +260,15 @@ def profile_limits(rules: dict, profile_name: str) -> dict:
     else:
         max_layers = None
     return {
-        "min_w_mm": pb.get("min_w_mm", board.get("min_w_mm", 3.0)),
-        "min_h_mm": pb.get("min_h_mm", board.get("min_h_mm", 3.0)),
-        "max_w_mm": pb.get("max_w_mm", board.get("max_w_mm", 670.0)),
-        "max_h_mm": pb.get("max_h_mm", board.get("max_h_mm", 600.0)),
-        "thickness_mm_options": th if isinstance(th, list) and th else None,
-        "min_trace_mm": prof.get("min_trace_mm"),
-        "min_drill_mm": prof.get("min_drill_mm"),
-        "preferred_drill_mm": prof.get("preferred_drill_mm"),
-        "copper_to_edge_mm": cte.get("routed_mm", 0.2),
+        "min_w_mm": _flt(pb.get("min_w_mm", board.get("min_w_mm")), 3.0),
+        "min_h_mm": _flt(pb.get("min_h_mm", board.get("min_h_mm")), 3.0),
+        "max_w_mm": _flt(pb.get("max_w_mm", board.get("max_w_mm")), 670.0),
+        "max_h_mm": _flt(pb.get("max_h_mm", board.get("max_h_mm")), 600.0),
+        "thickness_mm_options": th if th else None,
+        "min_trace_mm": _flt(prof.get("min_trace_mm")),
+        "min_drill_mm": _flt(prof.get("min_drill_mm")),
+        "preferred_drill_mm": _flt(prof.get("preferred_drill_mm")),
+        "copper_to_edge_mm": _flt(cte.get("routed_mm"), 0.2),
         "max_copper_layers": max_layers,
         "known": bool(prof),
     }

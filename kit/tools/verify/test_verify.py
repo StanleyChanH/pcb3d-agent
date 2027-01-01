@@ -25,7 +25,7 @@ import gerber_check  # noqa: E402
 import jlc_lint  # noqa: E402
 import netlist_check  # noqa: E402
 import run_all  # noqa: E402
-from _common import parse_protel2, profile_limits, read_table  # noqa: E402
+from _common import parse_protel2, parse_rules_fallback, profile_limits, read_table  # noqa: E402
 
 RULES = HERE.parent.parent / "rules" / "jlc-capabilities.yaml"
 BLINK = HERE.parent.parent.parent / "examples" / "blink"
@@ -415,6 +415,56 @@ class TestJlcLint(unittest.TestCase):
         self.assertEqual(lim["min_trace_mm"], 0.1)
         self.assertEqual(lim["max_w_mm"], 670.0)
         self.assertIn(1.6, lim["thickness_mm_options"])
+
+    def test_rules_fallback_parser_without_pyyaml(self):
+        """The stdlib Python job of CI has no PyYAML: the fallback reader must yield numbers and lists."""
+        rules = parse_rules_fallback(RULES.read_text(encoding="utf-8"))
+        self.assertEqual(rules["default_profile"], "standard_2layer")
+        self.assertEqual(rules["pseudo_lcsc"]["prefix"], "C99")  # quoted + trailing comment
+        self.assertEqual(rules["pseudo_lcsc"]["policy"], "reject")
+        self.assertEqual(rules["part_class"]["unknown"]["policy"], "fail-bom-check")
+        lim2 = profile_limits(rules, "standard_2layer")
+        self.assertEqual(lim2["min_trace_mm"], 0.1)
+        self.assertEqual(lim2["min_drill_mm"], 0.15)
+        self.assertEqual(lim2["preferred_drill_mm"], 0.2)
+        self.assertEqual(lim2["copper_to_edge_mm"], 0.2)  # numeric, not a string with a trailing comment
+        self.assertEqual(lim2["max_w_mm"], 670.0)
+        self.assertIsInstance(lim2["thickness_mm_options"], list)
+        self.assertIn(1.6, lim2["thickness_mm_options"])
+        lim4 = profile_limits(rules, "standard_4layer")
+        self.assertEqual(lim4["min_trace_mm"], 0.09)
+        self.assertEqual(lim4["max_copper_layers"], 32)
+        self.assertEqual((rules["profiles"]["standard_2layer"]["min_annular_ring_mm"]), 0.18)
+        self.assertEqual((rules["profiles"]["standard_2layer"]["recommended_annular_ring_mm"]), 0.25)
+        # sections after `>` block scalars are still parsed
+        self.assertIn("advanced", rules["profiles"])
+        self.assertEqual(rules["board"]["min_w_mm"], 3.0)
+
+    def test_rules_fallback_runs_gates(self):
+        """gerber_check / jlc_lint must work when rules come from the fallback reader."""
+        tmp = Path(tempfile.mkdtemp())
+        rules = parse_rules_fallback(RULES.read_text(encoding="utf-8"))
+        zp = make_gerber_zip(tmp / "g.zip", CLOSED_OUTLINE, GOOD_TOP, {"Drill_PTH_Through.DRL": DRILL_OK})
+        import _common
+
+        real = _common.load_rules
+        _common.load_rules = lambda path: rules  # type: ignore[assignment]
+        try:
+            old_g, old_j = gerber_check.load_rules, jlc_lint.load_rules
+            gerber_check.load_rules = lambda path: rules  # type: ignore[assignment]
+            jlc_lint.load_rules = lambda path: rules  # type: ignore[assignment]
+            code, r = run(gerber_check, "--gerber", str(zp), "--rules", str(RULES))
+            self.assertEqual(code, 0, r["problems"])
+            rect = [(0, 0), (0, 20), (30, 20), (30, 0), (0, 0)]
+            comps = [{"designator": "R1", "kind": "passive", "bbox": {"min": [5, 5], "max": [6, 6]}}]
+            p = tmp / "board.json"
+            p.write_text(json.dumps(board_json(rect, comps, [{"designator": "H1", "x": 3, "y": 3, "d": 3.2}])), encoding="utf-8")
+            code, r = run(jlc_lint, "--board-json", str(p), "--rules", str(RULES))
+            self.assertEqual(code, 0, r["violations"])
+        finally:
+            _common.load_rules = real  # type: ignore[assignment]
+            gerber_check.load_rules = old_g  # type: ignore[assignment]
+            jlc_lint.load_rules = old_j  # type: ignore[assignment]
 
 
 class TestFabPackage(unittest.TestCase):

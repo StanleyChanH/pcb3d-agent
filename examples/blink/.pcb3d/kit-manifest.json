@@ -1,7 +1,7 @@
 {
   "schema": "pcb3d/kit-manifest.v1",
   "kit_version": "0.1.0",
-  "generated_at": "2027-01-01T16:31:18.685Z",
+  "generated_at": "2027-01-01T16:36:19.682Z",
   "kit_root": "../..",
   "files": {
     ".pcb3d/kit/.python-version": {
@@ -335,7 +335,7 @@
       "source_path": "kit/tools/lceda/workers/sch-wire.js"
     },
     ".pcb3d/kit/tools/verify/_common.py": {
-      "sha256": "e94586055d00a99c3c35281f5e8fb662879601b5dab164381346bd7953837c60",
+      "sha256": "8f31984d6d23c89ee0979914ad19c6d3ffc140ee719a3931214b101f6c3fafcf",
       "source": "kit",
       "source_path": "kit/tools/verify/_common.py"
     },
@@ -355,12 +355,12 @@
       "source_path": "kit/tools/verify/fab_package_check.py"
     },
     ".pcb3d/kit/tools/verify/gerber_check.py": {
-      "sha256": "000f502a3bd510035c2c7548ac1dbc9297ea0da905eba4cbec33a92cbb72b510",
+      "sha256": "609ec16c361b6131a74ad6dc483d179baed75123bdda8b3790552108b8109324",
       "source": "kit",
       "source_path": "kit/tools/verify/gerber_check.py"
     },
     ".pcb3d/kit/tools/verify/jlc_lint.py": {
-      "sha256": "d2c7cf3e500395879610b1c3bd88d4f73ffe60ff44bfcd9ff8816c9abcd14cda",
+      "sha256": "45a6ef3eec4704aa90b4593be40592399336179dbc83a4332c546f033ed7fd83",
       "source": "kit",
       "source_path": "kit/tools/verify/jlc_lint.py"
     },
@@ -375,7 +375,7 @@
       "source_path": "kit/tools/verify/run_all.py"
     },
     ".pcb3d/kit/tools/verify/test_verify.py": {
-      "sha256": "7cb7ac5fbe7e7f2f0daa5244c47a874e978b1d563bf4c1e780f7fd05737f84bb",
+      "sha256": "81baedfa9418bd4ee9486d307e8fa26ef7aa4312aa44018fed4d217d5aeb1563",
       "source": "kit",
       "source_path": "kit/tools/verify/test_verify.py"
     },

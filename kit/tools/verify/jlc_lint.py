@@ -68,8 +68,12 @@ def main(argv=None) -> int:
         emit(err("NO_BOARD", f"board.json not found: {bp}"), a.out)
         return 1
     b = json.loads(bp.read_text(encoding="utf-8"))
-    lim = profile_limits(load_rules(a.rules), a.profile)
-    hole_edge_min = float(((load_rules(a.rules).get("board") or {}).get("hole_to_edge_mm")) or 0.3)
+    rules = load_rules(a.rules)
+    lim = profile_limits(rules, a.profile)
+    try:
+        hole_edge_min = float((rules.get("board") or {}).get("hole_to_edge_mm") or 0.3)
+    except (TypeError, ValueError):
+        hole_edge_min = 0.3
     v: list[dict] = []
 
     def add(rule, severity, msg, data=None):
