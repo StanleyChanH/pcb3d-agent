@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "lceda-pro": {
+      "command": "D:\\ProgramFiles\\lceda-pro\\lceda-pro.exe",
+      "args": [
+        "--mcp",
+        "stdio"
+      ]
+    }
+  }
+}

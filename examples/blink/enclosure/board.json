@@ -1,0 +1,289 @@
+{
+  "schema": "pcb3d/board.v1",
+  "units": "mm",
+  "source": {
+    "eda": "lceda-pro",
+    "version": "4.1.148.7025a4ca",
+    "project": "blink",
+    "board": "Board1",
+    "exported_at": "2027-01-01T16:05:30.245Z",
+    "step": "hardware/exports/blink.step"
+  },
+  "outline": {
+    "closed": true,
+    "points": [
+      [
+        50.8,
+        50.8
+      ],
+      [
+        50.8,
+        70.79
+      ],
+      [
+        80.797,
+        70.79
+      ],
+      [
+        80.797,
+        50.8
+      ],
+      [
+        50.8,
+        50.8
+      ]
+    ],
+    "cutouts": []
+  },
+  "thickness": 1.6,
+  "copperLayers": 2,
+  "stackup": [
+    {
+      "id": 3,
+      "name": "Top Silkscreen Layer",
+      "type": "TOP_SILK",
+      "kind": "other",
+      "thicknessMm": 0
+    },
+    {
+      "id": 7,
+      "name": "Top Paste Mask Layer",
+      "type": "TOP_PASTE_MASK",
+      "kind": "other",
+      "thicknessMm": 0
+    },
+    {
+      "id": 5,
+      "name": "Top Solder Mask Layer",
+      "type": "TOP_SOLDER_MASK",
+      "kind": "other",
+      "thicknessMm": 0.01
+    },
+    {
+      "id": 1,
+      "name": "Top Layer",
+      "type": "TOP",
+      "kind": "copper",
+      "thicknessMm": 0.035
+    },
+    {
+      "id": 361,
+      "name": "Dielectric1",
+      "type": "SUBSTRATE",
+      "kind": "dielectric",
+      "thicknessMm": 1.51
+    },
+    {
+      "id": 2,
+      "name": "Bottom Layer",
+      "type": "BOTTOM",
+      "kind": "copper",
+      "thicknessMm": 0.035
+    },
+    {
+      "id": 6,
+      "name": "Bottom Solder Mask Layer",
+      "type": "BOT_SOLDER_MASK",
+      "kind": "other",
+      "thicknessMm": 0.01
+    },
+    {
+      "id": 8,
+      "name": "Bottom Paste Mask Layer",
+      "type": "BOT_PASTE_MASK",
+      "kind": "other",
+      "thicknessMm": 0
+    },
+    {
+      "id": 4,
+      "name": "Bottom Silkscreen Layer",
+      "type": "BOT_SILK",
+      "kind": "other",
+      "thicknessMm": 0
+    }
+  ],
+  "mounting_holes": [
+    {
+      "designator": "H1",
+      "x": 53.289,
+      "y": 53.289,
+      "d": 3.2,
+      "plated": false,
+      "padNumber": "2098_2098"
+    },
+    {
+      "designator": "H2",
+      "x": 78.308,
+      "y": 53.289,
+      "d": 3.2,
+      "plated": false,
+      "padNumber": "3083_2098"
+    },
+    {
+      "designator": "H3",
+      "x": 53.289,
+      "y": 68.301,
+      "d": 3.2,
+      "plated": false,
+      "padNumber": "2098_2689"
+    },
+    {
+      "designator": "H4",
+      "x": 78.308,
+      "y": 68.301,
+      "d": 3.2,
+      "plated": false,
+      "padNumber": "3083_2689"
+    }
+  ],
+  "components": [
+    {
+      "designator": "D1",
+      "lcsc": "C2286",
+      "manufacturerPart": "KT-0603R",
+      "footprint": "LED-SMD_L1.6-W0.8-R-RD_KT-0603R",
+      "kind": "passive",
+      "side": "top",
+      "center": [
+        76.2,
+        64.77
+      ],
+      "rotation": 0,
+      "bbox": {
+        "min": [
+          74.373,
+          63.942
+        ],
+        "max": [
+          77.798,
+          65.598
+        ]
+      },
+      "height": 0.6,
+      "height_source": "heuristic",
+      "addIntoBom": true
+    },
+    {
+      "designator": "J1",
+      "lcsc": "C2765186",
+      "manufacturerPart": "TYPE-C 16PIN 2MD(073)",
+      "footprint": "USB-C-SMD_TYPE-C-16PIN-2MD-073",
+      "kind": "connector",
+      "side": "top",
+      "center": [
+        66.04,
+        56.007
+      ],
+      "rotation": 0,
+      "bbox": {
+        "min": [
+          61.115,
+          50.905
+        ],
+        "max": [
+          70.965,
+          58.932
+        ]
+      },
+      "height": 3.3,
+      "height_source": "heuristic",
+      "addIntoBom": true
+    },
+    {
+      "designator": "R1",
+      "lcsc": "C23186",
+      "manufacturerPart": "0603WAF5101T5E",
+      "footprint": "R0603",
+      "kind": "passive",
+      "side": "top",
+      "center": [
+        62.23,
+        61.468
+      ],
+      "rotation": 0,
+      "bbox": {
+        "min": [
+          60.769,
+          60.731
+        ],
+        "max": [
+          63.691,
+          62.205
+        ]
+      },
+      "height": 0.6,
+      "height_source": "heuristic",
+      "addIntoBom": true
+    },
+    {
+      "designator": "R2",
+      "lcsc": "C23186",
+      "manufacturerPart": "0603WAF5101T5E",
+      "footprint": "R0603",
+      "kind": "passive",
+      "side": "top",
+      "center": [
+        68.58,
+        61.468
+      ],
+      "rotation": 0,
+      "bbox": {
+        "min": [
+          67.119,
+          60.731
+        ],
+        "max": [
+          70.041,
+          62.205
+        ]
+      },
+      "height": 0.6,
+      "height_source": "heuristic",
+      "addIntoBom": true
+    },
+    {
+      "designator": "R3",
+      "lcsc": "C21190",
+      "manufacturerPart": "0603WAF1001T5E",
+      "footprint": "R0603",
+      "kind": "passive",
+      "side": "top",
+      "center": [
+        72.39,
+        64.77
+      ],
+      "rotation": 0,
+      "bbox": {
+        "min": [
+          70.929,
+          64.033
+        ],
+        "max": [
+          73.851,
+          65.507
+        ]
+      },
+      "height": 0.6,
+      "height_source": "heuristic",
+      "addIntoBom": true
+    }
+  ],
+  "connectors": [
+    {
+      "designator": "J1",
+      "type": "port",
+      "edge": "bottom",
+      "center": [
+        66.04,
+        56.007
+      ],
+      "size": [
+        9.85,
+        8.027
+      ],
+      "depth": 3.3,
+      "distanceToEdgeMm": 0.105
+    }
+  ],
+  "keepouts": []
+}

@@ -1,0 +1,70 @@
+{
+  "ok": true,
+  "file": "examples\\blink\\hardware\\fab\\blink_BOM.xlsx",
+  "rows": 4,
+  "missing_lcsc": [],
+  "pseudo_lcsc": [],
+  "basic": 3,
+  "extended": 1,
+  "unknown_class": 0,
+  "class_source": "netlist",
+  "problems": [
+    {
+      "severity": "warning",
+      "rule": "BOM-EXTENDED",
+      "msg": "1 Extended part row(s) incur a JLCPCB loading fee; list them in the review report",
+      "data": [
+        [
+          "J1"
+        ]
+      ]
+    }
+  ],
+  "notes": [
+    "Extended parts incur an SMT setup fee at JLCPCB; prefer Basic parts when the design allows it.",
+    "Stock is not checked here — verify at order time (JLCPCB parts search or `part lookup`)."
+  ],
+  "items": [
+    {
+      "row": 1,
+      "designators": [
+        "D1"
+      ],
+      "qty": "1",
+      "lcsc": "C2286",
+      "part_class": "basic",
+      "mpn": "KT-0603R"
+    },
+    {
+      "row": 2,
+      "designators": [
+        "J1"
+      ],
+      "qty": "1",
+      "lcsc": "C2765186",
+      "part_class": "extended",
+      "mpn": "TYPE-C 16PIN 2MD(073)"
+    },
+    {
+      "row": 3,
+      "designators": [
+        "R1",
+        "R2"
+      ],
+      "qty": "2",
+      "lcsc": "C23186",
+      "part_class": "basic",
+      "mpn": "0603WAF5101T5E"
+    },
+    {
+      "row": 4,
+      "designators": [
+        "R3"
+      ],
+      "qty": "1",
+      "lcsc": "C21190",
+      "part_class": "basic",
+      "mpn": "0603WAF1001T5E"
+    }
+  ]
+}

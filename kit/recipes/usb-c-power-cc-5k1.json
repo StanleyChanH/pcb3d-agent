@@ -1,0 +1,25 @@
+{
+  "name": "usb-c-power-cc-5k1",
+  "description": "USB-C receptacle wired for power-sink-only (UFP) operation: 5.1 k pull-downs on both CC pins so a Type-C source offers the default 5 V VBUS without any PD controller.",
+  "parts": [
+    { "designator": "J1", "lcsc": "", "value": "USB-C 16P receptacle (SMD)", "note": "16-pin (VBUS x4 + CC x2 + GND x4 + shell); pick a JLC Basic in-stock receptacle, e.g. TYPE-C-31-M-12 style", "lcsc_confidence": "verify" },
+    { "designator": "R1", "lcsc": "", "value": "5.1k/0402/1%", "note": "CC1 pull-down; any JLC Basic 5.1 k 1% 0402", "lcsc_confidence": "verify" },
+    { "designator": "R2", "lcsc": "", "value": "5.1k/0402/1%", "note": "CC2 pull-down; same part as R1", "lcsc_confidence": "verify" }
+  ],
+  "nets": [
+    { "name": "VBUS_IN", "pins": ["J1.A4", "J1.A9", "J1.B4", "J1.B9"] },
+    { "name": "GND", "pins": ["J1.A1", "J1.A12", "J1.B1", "J1.B12", "R1.2", "R2.2"] },
+    { "name": "CC1", "pins": ["J1.A5", "R1.1"] },
+    { "name": "CC2", "pins": ["J1.B5", "R2.1"] }
+  ],
+  "notes": [
+    "Pins here are USB-C PIN NAMES (A1...B12), not symbol pin numbers: map them to the placed symbol's numbers with `sch pins --designator J1`; the EasyEDA 16P symbols number pins 1-16.",
+    "5.1 k (use 5.1 k +/-5% or better) from each of CC1 and CC2 to GND declares this a sink: a compliant source applies 5 V to VBUS. 56 k pull-UP would declare a source - do not mix them up.",
+    "Power-only role: no DP/DN wiring on a 16P part (USB 2.0 data lives on A6/A7/D+/D- of a 24P part; leave unconnected if you only need power).",
+    "VBUS rating: the receptacle must be rated >= 3 A if you plan to draw up to 3 A; add a bulk cap (>= 10 uF) right at VBUS_IN downstream (not in this recipe).",
+    "Shell/mounting tabs: connect to GND directly, or through an RC (e.g. 1 M || 100 nF) if you must break shield loops; check the symbol for dedicated shell pins.",
+    "Add ESD protection on VBUS (e.g. a 5-6 V TVS) for anything user-pluggable; see skills/schematic-design references/interfaces.md.",
+    "VBUS_IN feeds the ldo-3v3-me6211 recipe (VIN_5V0) to make a complete USB-C powered board."
+  ],
+  "source": "https://www.usb.org/sites/default/files/documents/usb_type-c_spec_release_1.0.pdf"
+}

@@ -1,0 +1,77 @@
+# pcb3d-agent — default PCB design rules (net classes, vias, clearances)
+#
+# schema: pcb3d/design-rules-defaults.v1
+# These are the DEFAULT design-rule values the agent sets in 嘉立创EDA专业版 /
+# EasyEDA Pro before placement, sized so they clear JLCPCB standard capability
+# minimums with margin. They derive from kit/rules/jlc-capabilities.yaml
+# (profile standard_2layer unless the stack-up needs standard_4layer).
+#
+# UNITS: every value in this file is millimetres.
+# EDA NOTE: EasyEDA Pro internal/schematic coordinates are mil (schematic grid
+# 10 mil, PCB coordinates mil). Commands that accept --unit mm convert to mil
+# internally (docs/CONTRACTS.md section 3, "Units"). Never mix the two in one
+# command line.
+
+schema: pcb3d/design-rules-defaults.v1
+units: mm
+eda_coordinate_unit: mil          # reminder for the agent, not a unit of these values
+derived_from: kit/rules/jlc-capabilities.yaml
+jlc_profile: standard_2layer      # switch to standard_4layer for 4-layer stack-ups
+
+net_classes:
+  default:
+    # ordinary signal nets
+    width_mm: 0.25
+    clearance_mm: 0.20
+    via: { diameter_mm: 0.60, drill_mm: 0.30 }
+    note: fits ~0.6 A continuous at 10 degC rise on 1 oz external (trace_width.py)
+  power:
+    # power trunks; size per branch with
+    # python .pcb3d/kit/tools/calc/trace_width.py --current <A> --copper-oz 1 --temp-rise 10
+    width_mm: 0.50                # starting point, ~1.8 A @ 1 oz 10 degC; recompute per rail
+    clearance_mm: 0.20
+    via: { diameter_mm: 0.60, drill_mm: 0.30 }
+    min_drill_mm: 0.30            # power vias: keep drills at or above signal default
+    note: for > 2 A prefer copper pour / multiple vias (vias.py for the count)
+  gnd:
+    width_mm: 0.50                # only for short stubs - ground belongs in a pour or plane
+    clearance_mm: 0.20
+    via: { diameter_mm: 0.80, drill_mm: 0.30 }
+    note: pour GND on both layers (2-layer) or reserve a GND plane (4-layer); stitch with vias
+
+# --- via strategy defaults ---------------------------------------------------
+via_defaults:
+  diameter_mm: 0.80               # via pad; (0.80 - 0.30)/2 = 0.25 mm annular ring = JLC recommended (2-layer 1 oz)
+  drill_mm: 0.30                  # finished hole; JLC preferred min 0.2, our default keeps margin
+  min_drill_mm: 0.20              # do not go below without the fab skill's OK
+  annular_ring_mm: 0.25           # JLC 2-layer 1 oz: 0.18 mm absolute minimum, 0.25 mm recommended (verified 2027-01-01)
+  min_annular_ring_mm: 0.18       # never design below this; gerber_check.py (GER-ANNULAR-RING) fails exports that do
+  power_via_drill_mm: 0.35        # for rails above ~1 A, together with vias.py count
+
+# --- physical clearances -----------------------------------------------------
+clearances:
+  board_edge_routing_mm: 0.30     # copper to routed board edge (JLC min 0.20; we keep 0.30 margin)
+  board_edge_vcut_mm: 0.40        # copper to V-cut edge (JLC hard minimum)
+  copper_to_copper_mm: 0.20       # = net class clearance above; single source of truth
+  copper_to_pth_pad_mm: 0.28      # JLC PTH-to-track
+  silkscreen_to_pad_mm: 0.20      # JLC min 0.15; default margin 0.20
+  silkscreen_min_line_mm: 0.15
+  silkscreen_min_text_height_mm: 1.00
+  courtyard_to_courtyard_mm: 0.25 # min courtyard overlap margin between different parts
+  courtyard_to_board_edge_mm: 0.30
+  solder_mask_bridge_min_mm: 0.10 # green 1 oz; use 0.13 margin for black/white mask
+  mounting_hole_clearance_mm: 0.50  # copper keep-out around non-plated holes (incl. courtyard)
+
+# --- recommended design-rule settings inside EasyEDA Pro ---------------------
+# Set these in 布线规则/设计规则 (Design Rules) before routing so native DRC
+# enforces them; keep the numbers identical to this file so review can diff.
+eda_settings:
+  default_net_class: default
+  track_width_table_mm: [0.25, 0.30, 0.50, 0.80, 1.00]
+  diff_pair_hint: USB_DP/USB_DM at 0.30/0.25 mm width, 90 ohm target only when
+    impedance control is ordered (JLC ±10% applies); otherwise route as matched-length
+    single-ended pair
+  note: >
+    The agent records the rules actually set in the project README or FABRICATION.md
+    so the reviewer can re-derive them (design-review skill rule: never trust verbal
+    "0 DRC" claims - always regenerate .pcb3d/evidence/pcb-drc.json).

@@ -1,0 +1,11 @@
+{
+  "ok": true,
+  "cpl": "examples/blink/hardware/fab/blink_CPL.xlsx",
+  "bom": "examples/blink/hardware/fab/blink_BOM.xlsx",
+  "rows": 5,
+  "designators": 5,
+  "missing_designators": [],
+  "bottom_side": [],
+  "origin_note": "CPL coordinates use the EDA origin unless a fiducial-based offset is applied at the assembler; confirm in the JLCPCB order page preview.",
+  "problems": []
+}

@@ -1,0 +1,150 @@
+{
+  "ok": true,
+  "pcb": {
+    "kind": "step",
+    "bbox_mm": {
+      "min": [
+        0.013,
+        0.013,
+        4.6
+      ],
+      "max": [
+        29.985,
+        19.977,
+        9.471
+      ]
+    },
+    "note": "STEP aligned: xy -= (50.800,50.800); z += 4.610 (assumes STEP z-min = board bottom + bottom parts)"
+  },
+  "interference_mm3": 0.0,
+  "min_clearance": 0.675,
+  "parts": [
+    {
+      "name": "body",
+      "interference_mm3": 0.0,
+      "min_component_clearance_mm": 0.675,
+      "clearances": [
+        {
+          "designator": "D1",
+          "side": "top",
+          "distance_mm": 1.6
+        },
+        {
+          "designator": "J1",
+          "side": "top",
+          "distance_mm": 0.675
+        },
+        {
+          "designator": "R1",
+          "side": "top",
+          "distance_mm": 4.6
+        },
+        {
+          "designator": "R2",
+          "side": "top",
+          "distance_mm": 4.6
+        },
+        {
+          "designator": "R3",
+          "side": "top",
+          "distance_mm": 2.569
+        }
+      ]
+    },
+    {
+      "name": "lid",
+      "interference_mm3": 0,
+      "min_component_clearance_mm": 2.0,
+      "clearances": [
+        {
+          "designator": "D1",
+          "side": "top",
+          "distance_mm": 4.981
+        },
+        {
+          "designator": "J1",
+          "side": "top",
+          "distance_mm": 2.0
+        },
+        {
+          "designator": "R1",
+          "side": "top",
+          "distance_mm": 6.7
+        },
+        {
+          "designator": "R2",
+          "side": "top",
+          "distance_mm": 6.7
+        },
+        {
+          "designator": "R3",
+          "side": "top",
+          "distance_mm": 6.128
+        }
+      ]
+    }
+  ],
+  "hole_alignment": [
+    {
+      "hole": "H1",
+      "board_xy": [
+        2.489,
+        2.489
+      ],
+      "nearest_boss_xy": [
+        2.489,
+        2.489
+      ],
+      "distance_mm": 0.0,
+      "status": "ok"
+    },
+    {
+      "hole": "H2",
+      "board_xy": [
+        27.508,
+        2.489
+      ],
+      "nearest_boss_xy": [
+        27.508,
+        2.489
+      ],
+      "distance_mm": 0.0,
+      "status": "ok"
+    },
+    {
+      "hole": "H3",
+      "board_xy": [
+        2.489,
+        17.501
+      ],
+      "nearest_boss_xy": [
+        2.489,
+        17.501
+      ],
+      "distance_mm": 0.0,
+      "status": "ok"
+    },
+    {
+      "hole": "H4",
+      "board_xy": [
+        27.508,
+        17.501
+      ],
+      "nearest_boss_xy": [
+        27.508,
+        17.501
+      ],
+      "distance_mm": 0.0,
+      "status": "ok"
+    }
+  ],
+  "rules": {
+    "min_interference_mm3": 0.0,
+    "min_component_clearance_mm": 0.5,
+    "min_wall_mm": 0.8,
+    "hole_alignment_tolerance_mm": 0.2,
+    "interference_tolerance_mm3": 0.5
+  },
+  "problems": [],
+  "duration_s": 2.79
+}

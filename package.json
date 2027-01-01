@@ -1,0 +1,15 @@
+{
+  "name": "pcb3d-agent",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Agent-Skills-standard kit: stage-gated PCB design (LCEDA/EasyEDA Pro) + parametric 3D-printed enclosures for coding agents.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test \"cli/test/*.test.mjs\"",
+    "lint:skills": "node cli/lib/lint-skills.mjs"
+  }
+}

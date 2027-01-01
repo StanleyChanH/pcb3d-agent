@@ -1,0 +1,31 @@
+{
+  "name": "usb-uart-bridge-ch340c",
+  "description": "USB-to-UART bridge around the CH340C (crystal-less SOP-16) with USB differential pins, serial TX/RX out, and the V3 internal-regulator cap for 5 V operation.",
+  "parts": [
+    { "designator": "U1", "lcsc": "", "value": "CH340C", "note": "SOP-16, crystal-less (C variant); CH340G needs a 12 MHz crystal on XI/XO instead - do not mix variants", "lcsc_confidence": "verify" },
+    { "designator": "C1", "lcsc": "", "value": "100nF/0402/X7R", "note": "VCC decoupling at pin 16", "lcsc_confidence": "verify" },
+    { "designator": "C2", "lcsc": "", "value": "100nF/0402/X7R", "note": "V3 (pin 4) bypass cap to GND - REQUIRED when VCC = 5 V", "lcsc_confidence": "verify" }
+  ],
+  "nets": [
+    { "name": "USB5V0", "pins": ["U1.16", "C1.1"] },
+    { "name": "GND", "pins": ["U1.1", "C1.2", "C2.2"] },
+    { "name": "V3_INT", "pins": ["U1.4", "C2.1"] },
+    { "name": "USB_DP", "pins": ["U1.5"] },
+    { "name": "USB_DM", "pins": ["U1.6"] },
+    { "name": "UART_TX_OUT", "pins": ["U1.2"] },
+    { "name": "UART_RX_IN", "pins": ["U1.3"] },
+    { "name": "DTR_N", "pins": ["U1.13"] },
+    { "name": "RTS_N", "pins": ["U1.14"] }
+  ],
+  "notes": [
+    "Datasheet SOP-16 pinout used: 1 GND, 2 TXD (data OUT of the bridge), 3 RXD (data IN), 4 V3, 5 UD+ (USB D+), 6 UD- (USB D-), 7 XI, 8 XO, 13 DTR#, 14 RTS#, 16 VCC. Verify every pin against the placed symbol with `sch pins --designator U1` before wiring.",
+    "V3 handling (datasheet): VCC = 5 V -> V3 must have the 100 nF cap to GND (C2 here). VCC = 3.3 V -> tie V3 DIRECTLY to VCC and DELETE C2. Getting this wrong breaks or browns out the chip.",
+    "CH340C has the internal oscillator: XI/XO (pins 7/8) stay unconnected; if the placed symbol still has XI/XO pins (G-style symbol) leave them floating, never wire them.",
+    "Serial crossover: the MCU's RX connects to U1.2 (TXD) and the MCU's TX connects to U1.3 (RXD). Name MCU-side nets like MCU_UART1_RX so the crossover is obvious at netlist review.",
+    "DTR#/RTS# exist for ESP auto-download circuits (transistor pair driving EN/GPIO9); omit those nets if not needed.",
+    "USB_DP/USB_DM go straight to the USB-C receptacle D+/D- (A6/A7 on a 24P part); route as a matched pair, 0.2 mm-class width, no stubs; no pull-ups on D+/D-.",
+    "Power the bridge from USB VBUS through the receptacle recipe (VBUS_IN -> USB5V0) - do NOT feed it from the LDO output, or the MCU LDO back-powers from USB.",
+    "If the MCU also has a native USB-Serial/JTAG (ESP32-C3), this bridge is optional - keep it only for a dedicated console port."
+  ],
+  "source": "https://www.wch.cn/downloads/CH340DS1_PDF.html"
+}

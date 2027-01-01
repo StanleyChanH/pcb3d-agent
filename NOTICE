@@ -1,0 +1,20 @@
+pcb3d-agent
+Copyright 2027 StanleyChanH (https://github.com/StanleyChanH)
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+Third-party names
+-----------------
+LCEDA Pro / 嘉立创EDA专业版 and EasyEDA Pro are products of 嘉立创 (JLCPCA/JLCPCB); JLCPCB is a
+trademark of JLCPCB. build123d, OpenSCAD, CadQuery (OCP), trimesh and the Agent Skills standard are
+projects of their respective owners. This kit is not affiliated with or endorsed by any of them.

@@ -1,0 +1,11 @@
+# pcb3d-agent — Codex MCP adapter snippet
+#
+# `pcb3d init` replaces the placeholder in the command line below with the detected
+# LCEDA Pro executable (`lceda-pro` for the CN edition, `easyeda-pro` for the
+# international edition) and appends this block to the project's .codex/config.toml.
+# It is a fragment, not a complete config: merge the table below into your own
+# .codex/config.toml if you configure Codex by hand.
+
+[mcp_servers.lceda-pro]
+command = "<exe>"
+args = ["--mcp", "stdio"]

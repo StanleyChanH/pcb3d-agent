@@ -1,0 +1,272 @@
+{
+  "ok": true,
+  "file": "examples\\blink\\hardware\\fab\\blink_Gerber.zip",
+  "profile": "standard_2layer",
+  "files": [
+    "Gerber_TopLayer.GTL",
+    "Gerber_BottomLayer.GBL",
+    "Gerber_TopSilkscreenLayer.GTO",
+    "Gerber_BottomSilkscreenLayer.GBO",
+    "Gerber_TopSolderMaskLayer.GTS",
+    "Gerber_BottomSolderMaskLayer.GBS",
+    "Gerber_TopPasteMaskLayer.GTP",
+    "Gerber_BoardOutlineLayer.GKO",
+    "Gerber_DocumentLayer.GDL",
+    "Gerber_DrillDrawingLayer.GDD",
+    "Gerber_CustomLayer1.GCL",
+    "Drill_PTH_Through.DRL",
+    "Drill_NPTH_Through.DRL",
+    "Drill_PTH_Through_Via.DRL",
+    "FlyingProbeTesting.json",
+    "PCB下单必读.txt"
+  ],
+  "layers": {
+    "top": {
+      "file": "Gerber_TopLayer.GTL",
+      "min_draw_mm": 0.2032,
+      "min_track_mm": 0.254,
+      "apertures": 12,
+      "draws": 200,
+      "flashes": 31,
+      "arcs": 74,
+      "copper_areas": 23,
+      "sections": [
+        "Copper",
+        "Pad",
+        "PolygonModel",
+        "Track",
+        "Via"
+      ],
+      "extents_mm": {
+        "min_x": 51.2064,
+        "max_x": 80.391,
+        "min_y": 51.2064,
+        "max_y": 70.3834
+      }
+    },
+    "bottom": {
+      "file": "Gerber_BottomLayer.GBL",
+      "min_draw_mm": 0.2032,
+      "min_track_mm": 0.254,
+      "apertures": 8,
+      "draws": 63,
+      "flashes": 11,
+      "arcs": 25,
+      "copper_areas": 17,
+      "sections": [
+        "Copper",
+        "Pad",
+        "Track",
+        "Via"
+      ],
+      "extents_mm": {
+        "min_x": 51.2064,
+        "max_x": 80.391,
+        "min_y": 51.2064,
+        "max_y": 70.3834
+      }
+    },
+    "top_silk": {
+      "file": "Gerber_TopSilkscreenLayer.GTO",
+      "min_draw_mm": 0.1524,
+      "min_track_mm": 0.1524,
+      "apertures": 3,
+      "draws": 123,
+      "flashes": 0,
+      "arcs": 0,
+      "copper_areas": 0,
+      "sections": [
+        "PolygonModel",
+        "Text"
+      ],
+      "extents_mm": {
+        "min_x": 60.7687,
+        "max_x": 77.7977,
+        "min_y": 50.905,
+        "max_y": 66.7435
+      }
+    },
+    "bottom_silk": {
+      "file": "Gerber_BottomSilkscreenLayer.GBO",
+      "min_draw_mm": null,
+      "min_track_mm": null,
+      "apertures": 2,
+      "draws": 0,
+      "flashes": 0,
+      "arcs": 0,
+      "copper_areas": 0,
+      "sections": [],
+      "extents_mm": null
+    },
+    "top_mask": {
+      "file": "Gerber_TopSolderMaskLayer.GTS",
+      "min_draw_mm": null,
+      "min_track_mm": null,
+      "apertures": 3,
+      "draws": 0,
+      "flashes": 28,
+      "arcs": 0,
+      "copper_areas": 0,
+      "sections": [
+        "Pad"
+      ],
+      "extents_mm": {
+        "min_x": 51.6382,
+        "max_x": 79.9592,
+        "min_y": 51.6382,
+        "max_y": 69.9516
+      }
+    },
+    "bottom_mask": {
+      "file": "Gerber_BottomSolderMaskLayer.GBS",
+      "min_draw_mm": null,
+      "min_track_mm": null,
+      "apertures": 4,
+      "draws": 0,
+      "flashes": 8,
+      "arcs": 0,
+      "copper_areas": 0,
+      "sections": [
+        "Pad"
+      ],
+      "extents_mm": {
+        "min_x": 51.6382,
+        "max_x": 79.9592,
+        "min_y": 51.6382,
+        "max_y": 69.9516
+      }
+    },
+    "top_paste": {
+      "file": "Gerber_TopPasteMaskLayer.GTP",
+      "min_draw_mm": null,
+      "min_track_mm": null,
+      "apertures": 4,
+      "draws": 0,
+      "flashes": 14,
+      "arcs": 0,
+      "copper_areas": 0,
+      "sections": [
+        "Pad"
+      ],
+      "extents_mm": {
+        "min_x": 62.565,
+        "max_x": 77.3501,
+        "min_y": 58.107,
+        "max_y": 65.17
+      }
+    }
+  },
+  "outline": {
+    "file": "Gerber_BoardOutlineLayer.GKO",
+    "extents_mm": {
+      "min_x": 50.8,
+      "max_x": 80.7974,
+      "min_y": 50.8,
+      "max_y": 70.7898
+    },
+    "closed": true,
+    "contours": 1,
+    "open_ends": 0,
+    "apertures": 2
+  },
+  "board": {
+    "w_mm": 29.997,
+    "h_mm": 19.99,
+    "min_x": 50.8,
+    "min_y": 50.8,
+    "max_x": 80.7974,
+    "max_y": 70.7898
+  },
+  "min_trace_mm": 0.254,
+  "copper_to_edge": {
+    "min_mm": 0.4064,
+    "layer": "top",
+    "item": {
+      "kind": "track/pour",
+      "from": [
+        80.289,
+        70.282
+      ],
+      "to": [
+        80.289,
+        51.308
+      ],
+      "aperture": "D10"
+    },
+    "limit_mm": 0.2
+  },
+  "annular_rings": {
+    "min_mm": 0.25,
+    "item": {
+      "ring_mm": 0.25,
+      "pad_mm": 1.1,
+      "drill_mm": 0.6,
+      "x": 61.715,
+      "y": 57.832,
+      "layers": [
+        "bottom",
+        "top"
+      ]
+    },
+    "count": 7,
+    "limit_mm": 0.18,
+    "recommended_mm": 0.25
+  },
+  "drills": [
+    {
+      "metric": true,
+      "plated": true,
+      "tools": {
+        "T01": 0.3048,
+        "T02": 0.6
+      },
+      "min_mm": 0.3048,
+      "max_mm": 0.6,
+      "hits": 7,
+      "slots": 4,
+      "hits_by_tool": {
+        "T01": 3,
+        "T02": 4
+      },
+      "file": "Drill_PTH_Through.DRL"
+    },
+    {
+      "metric": true,
+      "plated": false,
+      "tools": {
+        "T01": 0.70002,
+        "T02": 3.2004
+      },
+      "min_mm": 0.70002,
+      "max_mm": 3.2004,
+      "hits": 6,
+      "slots": 0,
+      "hits_by_tool": {
+        "T01": 2,
+        "T02": 4
+      },
+      "file": "Drill_NPTH_Through.DRL"
+    },
+    {
+      "metric": true,
+      "plated": true,
+      "tools": {
+        "T01": 0.3048
+      },
+      "min_mm": 0.3048,
+      "max_mm": 0.3048,
+      "hits": 3,
+      "slots": 0,
+      "hits_by_tool": {
+        "T01": 3
+      },
+      "file": "Drill_PTH_Through_Via.DRL"
+    }
+  ],
+  "problems": [],
+  "notes": [
+    "Drill_PTH_Through_Via.DRL: 3/3 via hits are also present in Drill_PTH_Through.DRL (EDA export convention; the JLCPCB Gerber viewer merges duplicate hits — verify the drill count in its preview)",
+    "min_space_mm requires Gerber clearance analysis; rely on the EDA DRC report for spacing.",
+    "Zip entry names with non-UTF8 flags are re-decoded (cp437→utf-8)."
+  ]
+}

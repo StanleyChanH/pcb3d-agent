@@ -1,0 +1,22 @@
+# Repository line-ending policy: text files are stored and checked out with LF everywhere.
+* text=auto eol=lf
+
+# Windows-only scripts
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Binaries
+*.png binary
+*.jpg binary
+*.gif binary
+*.stl binary
+*.zip binary
+*.xlsx binary
+*.pdf binary
+
+# Generated EDA artefacts and evidence are kept byte-exact (hashes in manifests and review evidence)
+*.step -text
+*.net -text
+*.tsv -text
+examples/blink/hardware/eda/** -text

@@ -1,0 +1,120 @@
+{
+  "schema": "pcb3d/enclosure-manifest.v1",
+  "generated_at": "2027-01-01T15:50:45Z",
+  "board": "enclosure/board.json",
+  "design": "enclosure/design.yaml",
+  "style": "box_lid",
+  "custom_script": null,
+  "board_origin_offset_mm": [
+    50.8,
+    50.8
+  ],
+  "parts": [
+    {
+      "name": "body",
+      "role": "body",
+      "files": {
+        "step": "body.step",
+        "stl": "body.stl"
+      },
+      "file_paths": {
+        "step": "enclosure\\build\\body.step",
+        "stl": "enclosure\\build\\body.stl"
+      },
+      "bbox_mm": {
+        "min": [
+          -2.5,
+          -2.5,
+          -1.0
+        ],
+        "max": [
+          32.497,
+          22.49,
+          13.5
+        ]
+      },
+      "size_mm": [
+        34.997,
+        24.99,
+        14.5
+      ],
+      "volume_mm3": 4379.9,
+      "holes": [
+        {
+          "x": 2.4890000000000043,
+          "y": 2.4890000000000043,
+          "d": 3.2,
+          "z0": 0.0,
+          "z1": 4.6,
+          "kind": "board",
+          "boss_d": 6.5
+        },
+        {
+          "x": 27.50800000000001,
+          "y": 2.4890000000000043,
+          "d": 3.2,
+          "z0": 0.0,
+          "z1": 4.6,
+          "kind": "board",
+          "boss_d": 6.5
+        },
+        {
+          "x": 2.4890000000000043,
+          "y": 17.501000000000005,
+          "d": 3.2,
+          "z0": 0.0,
+          "z1": 4.6,
+          "kind": "board",
+          "boss_d": 6.5
+        },
+        {
+          "x": 27.50800000000001,
+          "y": 17.501000000000005,
+          "d": 3.2,
+          "z0": 0.0,
+          "z1": 4.6,
+          "kind": "board",
+          "boss_d": 6.5
+        }
+      ],
+      "notes": [
+        "cutout J1 on bottom: [10.45, 3.9]"
+      ]
+    },
+    {
+      "name": "lid",
+      "role": "lid",
+      "files": {
+        "step": "lid.step",
+        "stl": "lid.stl"
+      },
+      "file_paths": {
+        "step": "enclosure\\build\\lid.step",
+        "stl": "enclosure\\build\\lid.stl"
+      },
+      "bbox_mm": {
+        "min": [
+          -2.5,
+          -2.5,
+          11.5
+        ],
+        "max": [
+          32.497,
+          22.49,
+          15.1
+        ]
+      },
+      "size_mm": [
+        34.997,
+        24.99,
+        3.6
+      ],
+      "volume_mm3": 1691.7,
+      "holes": [],
+      "notes": [
+        "text engraved on lid top: \"blink\" 4.0 mm, 0.6 mm deep"
+      ]
+    }
+  ],
+  "problems": []
+}

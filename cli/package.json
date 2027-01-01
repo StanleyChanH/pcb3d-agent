@@ -1,0 +1,39 @@
+{
+  "name": "pcb3d",
+  "version": "0.1.0",
+  "description": "pcb3d-agent CLI: doctor / init / sync / status / gate / verify for stage-gated hardware design projects (PCB in LCEDA/EasyEDA Pro + parametric 3D-printed enclosure).",
+  "license": "Apache-2.0",
+  "author": "StanleyChanH",
+  "homepage": "https://github.com/StanleyChanH/pcb3d-agent#readme",
+  "bugs": "https://github.com/StanleyChanH/pcb3d-agent/issues",
+  "type": "module",
+  "bin": {
+    "pcb3d": "./index.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "index.mjs",
+    "lib/",
+    "commands/"
+  ],
+  "keywords": [
+    "pcb",
+    "hardware",
+    "eda",
+    "easyeda",
+    "lceda",
+    "enclosure",
+    "3d-printing",
+    "agent-skills"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/StanleyChanH/pcb3d-agent.git",
+    "directory": "cli"
+  },
+  "scripts": {
+    "test": "node --test test/"
+  }
+}

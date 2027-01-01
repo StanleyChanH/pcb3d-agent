@@ -1,0 +1,22 @@
+{
+  "name": "i2c-pullups",
+  "description": "I2C bus pull-up resistors (SDA, SCL) to the 3.3 V rail - one pair for the whole bus, not per device.",
+  "parts": [
+    { "designator": "R1", "lcsc": "", "value": "4.7k/0402/1%", "note": "SDA pull-up; 4.7 k covers 100-400 kHz with typical bus capacitance; use 2.2 k for heavily loaded buses", "lcsc_confidence": "verify" },
+    { "designator": "R2", "lcsc": "", "value": "4.7k/0402/1%", "note": "SCL pull-up; same part as R1", "lcsc_confidence": "verify" }
+  ],
+  "nets": [
+    { "name": "V3V3", "pins": ["R1.2", "R2.2"] },
+    { "name": "SDA", "pins": ["R1.1"] },
+    { "name": "SCL", "pins": ["R2.1"] }
+  ],
+  "notes": [
+    "Exactly ONE pull-up pair per bus, even with multiple slaves - duplicates parallel down to 2.35 k and burn drive margin.",
+    "Value rule of thumb: R_min = (VDD - VOL) / 3 mA ~= 1.1 k at 3.3 V; R_max from bus capacitance (rise time 0.8473*R*C, must stay under 300 ns at 400 kHz) - sanity-check with python .pcb3d/kit/tools/calc/rc_filter.py --r 4700 --c <bus_capacitance_F> --freq 400e3.",
+    "Typical totals: ~50 pF of bus capacitance (2-4 devices on a small board) -> 4.7 k gives ~200 ns rise. Long cables or > 8 devices -> drop to 2.2 k.",
+    "SDA/SCL are single-pin in this recipe until joined to the MCU and slaves - expect SHOWDANDLING warnings until then.",
+    "For 1.8 V buses use 1-2.2 k; never mix rails on one bus without a level shifter (e.g. PCA9306-class part).",
+    "Fast-mode+ and HS modes have different requirements - read UM10204 section 7 (pull-up resistor calculation) before going beyond 400 kHz."
+  ],
+  "source": "https://www.nxp.com/docs/en/user-guide/UM10204.pdf"
+}

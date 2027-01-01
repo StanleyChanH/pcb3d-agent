@@ -1,0 +1,25 @@
+{
+  "name": "mosfet-low-side-switch",
+  "description": "N-channel MOSFET low-side switch for 3.3 V logic: 100 ohm gate series resistor, 100 k gate pull-down keeping the load off while the MCU boots, drain out to the load.",
+  "parts": [
+    { "designator": "Q1", "lcsc": "", "value": "AO3400A", "note": "N-MOSFET, 30 V, ~5.8 A, SOT-23; JLC Basic-class switcher favourite; check Vgs(th) and Rds(on) at Vgs = 3.3 V for your load", "lcsc_confidence": "verify" },
+    { "designator": "R1", "lcsc": "", "value": "100R/0402/1%", "note": "gate series resistor - damps gate ringing from long traces/cables", "lcsc_confidence": "verify" },
+    { "designator": "R2", "lcsc": "", "value": "100k/0402/1%", "note": "gate pull-down - guarantees OFF while MCU pins are high-Z during boot", "lcsc_confidence": "verify" }
+  ],
+  "nets": [
+    { "name": "GATE_IN", "pins": ["R1.1"] },
+    { "name": "GATE", "pins": ["R1.2", "Q1.1", "R2.1"] },
+    { "name": "GND", "pins": ["R2.2", "Q1.2"] },
+    { "name": "DRAIN_OUT", "pins": ["Q1.3"] }
+  ],
+  "notes": [
+    "SOT-23 pinout used: 1 = gate, 2 = source, 3 = drain (AO3400A convention) - verify with `sch pins --designator Q1` and the footprint silkscreen; swapping G/S/D is a classic dead-chip mistake.",
+    "Topology: load sits between the positive rail and DRAIN_OUT; source to GND. The MCU drives GATE_IN high to turn the load ON (active high).",
+    "Logic-level check: the FET must be fully enhanced at Vgs = 3.3 V - read Rds(on) at 2.5-3.5 V in the datasheet, not the 4.5 V number, or the part cooks.",
+    "Load current: size DRAIN_OUT trace with python .pcb3d/kit/tools/calc/trace_width.py --current <A> --copper-oz 1 --temp-rise 10, and check Q1 dissipation I^2*Rds(on) against SOT-23 (~1 W absolute ceiling, design to <= 0.5 W).",
+    "Inductive loads (relays, motors, solenoids) NEED a flyback diode across the load (cathode to +rail); not included here - add it or pick a FET with integrated Zener and accept slower turn-off.",
+    "GATE_IN has a single pin until connected to the MCU GPIO, and DRAIN_OUT until connected to the load - expect SHOWDANDLING until then.",
+    "For > 5 A or PWM above ~20 kHz, move to a gate driver + bigger FET; R1 keeps rise/fall times slow-ish (fine for DC switching, limit PWM speed accordingly)."
+  ],
+  "source": "https://aosmd.com/pdfs/datasheet/AO3400A.pdf"
+}

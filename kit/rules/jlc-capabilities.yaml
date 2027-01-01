@@ -1,0 +1,218 @@
+# pcb3d-agent — JLCPCB capability rules (machine-readable)
+#
+# schema: pcb3d/jlc-capabilities.v1
+# units: mm unless a key name says otherwise
+# verified: 2027-01-01 against https://jlcpcb.com/capabilities
+#   (assembly/panel numbers from:
+#    https://jlcpcb.com/help/article/specifications-for-adding-process-edges-and-positioning-holes
+#    https://jlcpcb.com/help/article/pcb-panelization
+#    https://jlcpcb.com/blog/pcb-depaneling-guide)
+# Re-verify this file whenever JLC revises capabilities; cite the source URL in
+# the `source` field of any value you change.
+#
+# CONSUMERS (docs/CONTRACTS.md section 4):
+#   tools/verify/bom_check.py  reads: pseudo_lcsc, part_class
+#   tools/verify/gerber_check.py reads: profiles.<name>.{min_trace_mm,min_space_mm,min_drill_mm}, board
+#   tools/verify/jlc_lint.py   reads: default_profile, profiles.<name>.{min_drill_mm,min_annular_ring_mm},
+#                               board.{min_w_mm,min_h_mm,max_w_mm,max_h_mm}, copper_to_edge.*, smd.*
+# Field-level source URLs are given in `source:` keys or trailing comments.
+
+schema: pcb3d/jlc-capabilities.v1
+units: mm
+
+default_profile: standard_2layer   # agent switches to standard_4layer when the stack-up needs it
+
+# --- LCSC part-number hygiene (bom_check.py) ---------------------------------
+pseudo_lcsc:
+  prefix: "C99"        # fuzzy `part search` results starting C99 are community
+  policy: reject       # pseudo numbers, NOT real LCSC stock numbers -> reject
+  note: >
+    `part lookup --lcsc C...` is the only trusted source of a part number.
+    A C99... number coming out of `part search` is a community-assigned
+    pseudo number; never place it, never put it in a BOM.
+  source: kit-internal contract (docs/CONTRACTS.md section 3, `part search`)
+
+part_class:
+  # JLCPCB "JLCPCB Part Class" recorded per part by `part lookup`.
+  basic:
+    fee: none          # no loading fee, preferred for every design
+    note: prefer Basic parts unless the spec forces otherwise
+  extended:
+    fee: per-part engineering fee + per-piece loading fee (see order page at checkout)
+    note: allowed, but every Extended part must be listed in the review report
+  unknown:
+    policy: fail-bom-check   # a part without a recorded class is an error until verified
+  source: https://jlcpcb.com/help/article/How-to-order-PCB-assembly (fee model; numbers change, check checkout)
+
+# --- Fabrication profiles ----------------------------------------------------
+profiles:
+  standard_2layer:
+    min_trace_mm: 0.10        # 1-2 layer, 1 oz; source: https://jlcpcb.com/capabilities (Traces)
+    min_space_mm: 0.10        # same table
+    min_drill_mm: 0.15        # finished hole; 2-layer/multilayer drill range 0.15-6.3 mm (capabilities, Drilling);
+    preferred_drill_mm: 0.20  # "preferred min hole 0.2 mm" (capabilities, Vias)
+    min_via_pad_mm: 0.25      # "Min via hole size/diameter 0.15/0.25 mm" (capabilities, Vias)
+    min_annular_ring_mm: 0.18 # 2-layer 1 oz absolute min; recommended 0.25; general PTH >= 0.20 (capabilities, Annular rings)
+    recommended_annular_ring_mm: 0.25
+    copper_to_edge:
+      routed_mm: 0.20         # routed edges/slots (capabilities, Copper to edge clearance)
+      vcut_mm: 0.40           # V-cut edges; V-cut angle 25 deg (capabilities)
+    smd:
+      min_pad_mm: 0.25        # x 0.25 mm min SMD pad (capabilities, SMD)
+      pad_to_pad_mm: 0.15     # different nets (capabilities)
+      pad_to_trace_mm: 0.10
+      via_to_trace_mm: 0.20
+      pth_to_trace_mm: 0.28
+    solder_mask_bridge_mm: 0.10  # green/red/yellow/blue/purple at 1 oz; 0.13 black/white; 0.20 at 2 oz
+    silkscreen:
+      min_line_mm: 0.15
+      min_text_height_mm: 1.0   # 40 mil
+      text_width_to_height_max: 6.0
+      pad_to_silkscreen_mm: 0.15
+    copper_oz_options: [1, 2, 2.5, 3.5, 4.5]  # 2 oz raises min trace to 0.16 mm
+    min_trace_mm_at_2oz: 0.16
+    thickness_mm_options: [0.4, 0.6, 0.8, 1.0, 1.2, 1.6, 2.0]  # >=2.5 mm is 12+ layers only
+    via_hole_to_hole_mm: 0.20
+    pad_hole_to_hole_mm: 0.45
+    board:
+      min_w_mm: 3.0           # FR4 min (castellated/plated-edge boards: 10 x 10 mm)
+      min_h_mm: 3.0
+      max_w_mm: 670.0         # 2-layer FR4 max (capabilities, Board size)
+      max_h_mm: 600.0
+    impedance_control: false  # not offered on 2-layer
+
+  standard_4layer:
+    min_trace_mm: 0.09        # multilayer; 3 mil accepted in BGA fan-outs
+    min_space_mm: 0.09
+    min_drill_mm: 0.15
+    preferred_drill_mm: 0.20
+    min_via_pad_mm: 0.25
+    min_annular_ring_mm: 0.15  # multilayer 1 oz min (capabilities, Annular rings); PTH general >= 0.20
+    recommended_annular_ring_mm: 0.20
+    copper_to_edge:
+      routed_mm: 0.20
+      vcut_mm: 0.40
+    smd:
+      min_pad_mm: 0.25
+      pad_to_pad_mm: 0.15
+      pad_to_trace_mm: 0.09   # multilayer / BGA allowance
+      via_to_trace_mm: 0.20
+      pth_to_trace_mm: 0.28
+    solder_mask_bridge_mm: 0.10
+    silkscreen:
+      min_line_mm: 0.15
+      min_text_height_mm: 1.0
+      text_width_to_height_max: 6.0
+      pad_to_silkscreen_mm: 0.15
+    copper_oz_options: [1, 2]         # outer; inner 0.5/1/2 oz (0.5 default inner)
+    inner_copper_oz_options: [0.5, 1.0, 2.0]
+    min_trace_mm_at_2oz: 0.15
+    thickness_mm_options: [0.4, 0.6, 0.8, 1.0, 1.2, 1.6, 2.0]
+    via_hole_to_hole_mm: 0.20
+    pad_hole_to_hole_mm: 0.45
+    board:
+      min_w_mm: 3.0
+      min_h_mm: 3.0
+      max_w_mm: 663.0         # 4-layer FR4 max
+      max_h_mm: 593.0
+    impedance_control: true   # 4+ layers; tolerance +-10% (+-5% on special request)
+
+  advanced:
+    # HDI / exotic options - only when the spec demands them
+    min_trace_mm: 0.075       # 3 mil via BGA allowance is the practical floor; HDI class
+    min_space_mm: 0.075
+    min_drill_mm: 0.10        # "min drill for 2+ layer is 0.1 mm (more costly!)"
+    min_via_pad_mm: 0.20      # microvia 0.1/0.2 mm only for boards <= 1 mm thick, ENIG/OSP required
+    min_annular_ring_mm: 0.075  # HDI microvia class only; NOT valid for standard profiles
+    blind_via_mm: [0.075, 0.125]  # HDI blind via dia range
+    buried_via_mm: [0.15, 0.55]
+    microvia_max_board_thickness_mm: 1.0
+    board:
+      min_w_mm: 5.0           # HDI min
+      min_h_mm: 5.0
+      max_w_mm: 576.0
+      max_h_mm: 469.0
+    impedance_control: true
+    note: confirm price and DFM with JLC before committing an advanced-profile design
+
+# --- Board-level bounds used by jlc_lint.py ----------------------------------
+board:
+  min_w_mm: 3.0
+  min_h_mm: 3.0
+  max_w_mm: 670.0   # conservative: use the active profile's max when tighter
+  max_h_mm: 600.0
+  thickness_mm_default: 1.6
+  thickness_tolerance: "±10% for >= 1.0 mm, ±0.1 mm below"
+  castellated_min_w_mm: 10.0
+  castellated_min_h_mm: 10.0
+  vcut:
+    min_panel_mm: 70.0            # min panel size for V-cut
+    min_parallel_vcut_spacing_mm: 2.0
+    max_lines_per_side: 25
+    not_on_thickness_mm: 0.4      # V-cut unsupported on 0.4 mm boards
+    note: V-cut lines must run straight across the whole panel; 0 mm spacing between sub-boards
+  source: https://jlcpcb.com/capabilities ; https://jlcpcb.com/help/article/pcb-panelization
+
+copper_to_edge:
+  routed_mm: 0.20   # plane/trace to routed (milled) edge
+  vcut_mm: 0.40     # copper to a V-cut edge
+  source: https://jlcpcb.com/capabilities
+
+smd:
+  min_pad_w_mm: 0.25
+  min_pad_h_mm: 0.25
+  min_pad_to_pad_mm: 0.15
+  min_bga_pitch_mm: 0.20
+  note: 0.2-0.25 mm BGA pad diameter requires ENIG
+  source: https://jlcpcb.com/capabilities
+
+# --- Assembly / panelization (JLC assembly service) --------------------------
+assembly:
+  process_edge_mm: 5.0          # recommended panel rail width for SMT
+  tooling_hole_diameter_mm: 2.0 # positioning holes (NOT 3 mm)
+  fiducial_diameter_mm: 1.0
+  fiducial_offset_from_panel_edge_mm: 3.85
+  min_board_spacing_mm: 2.0     # between boards on an assembly panel (mouse-bite/tab-raised);
+                                # 1.2 mm is the community absolute floor - do not design to it.
+                                # V-cut panels: 0 mm (boards share the cut line)
+  assembly_panel_max_mm: [250, 250]
+  panel_by_jlc: >
+    "Panel by JLC" adds fiducials and tooling holes on the edge rails automatically;
+    fiducials are NOT added to individual sub-boards. Only rectangular/round single
+    boards accepted; >5 different designs per merged Gerber are charged as separate designs.
+  vcut_requires: standard assembly (not available with Economic Assembly)
+  source: >
+    https://jlcpcb.com/help/article/specifications-for-adding-process-edges-and-positioning-holes ;
+    https://jlcpcb.com/help/article/pcb-panelization ;
+    https://jlcpcb.com/blog/pcb-depaneling-guide
+
+# --- Things that trigger surcharges or block checkout ------------------------
+cost_traps:
+  - trap: extended_parts
+    effect: per-part engineering fee + per-piece loading fee
+    mitigation: prefer JLC Basic parts (record JLCPCB Part Class per part)
+  - trap: via_in_pad
+    effect: needs plugged/filled vias, adds cost; un-tented vias in BGA pads risk shorts
+    mitigation: vias-in-pad only when unavoidable; epoxy-filled and capped for BGA
+  - trap: impedance_control
+    effect: surcharge, 4+ layers only, ±10% tolerance
+    mitigation: request only if the interface spec requires it
+  - trap: drill_below_0p15
+    effect: 0.1 mm drill "more costly"
+    mitigation: keep finished drills >= 0.15 mm (>= 0.2 mm preferred) in standard profiles
+  - trap: heavy_copper_over_2oz
+    effect: raised min trace/space (0.16 mm 2-layer at 2 oz) and price
+    mitigation: size power with trace_width.py before choosing copper weight
+  - trap: board_thickness_over_2mm
+    effect: ">= 2.5 mm thickness only offered on 12+ layer boards"
+    mitigation: use 1.6 mm or 2.0 mm
+  - trap: castellated_or_plated_edges
+    effect: min board size rises to 10 x 10 mm
+  - trap: small_board_vcut
+    effect: extra V-cut cost when a sub-board side is <= 15 mm
+  - trap: many_distinct_designs_in_one_gerber
+    effect: "> 5 designs merged in one panel charged as separate designs (max 10)"
+  - trap: black_or_white_solder_mask
+    effect: solder mask bridge limit rises 0.10 -> 0.13 mm (fine-pitch ICs may violate)
+    mitigation: green 1 oz for fine-pitch designs
+source: https://jlcpcb.com/capabilities ; https://jlcpcb.com/help/article/pcb-panelization

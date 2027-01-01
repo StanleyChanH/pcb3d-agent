@@ -1,0 +1,868 @@
+{
+  "schema": "pcb3d/kit-manifest.v1",
+  "kit_version": "0.1.0",
+  "generated_at": "2027-01-01T16:31:18.685Z",
+  "kit_root": "../..",
+  "files": {
+    ".pcb3d/kit/.python-version": {
+      "sha256": "7b55f8e67b5623c4bef3fa691288da9437d79d3aba156de48d481db32ac7d16d",
+      "source": "kit",
+      "source_path": "kit/.python-version"
+    },
+    ".pcb3d/kit/pyproject.toml": {
+      "sha256": "466283e15f25e7d8ed9d56f054b557f53d2809432d85bb4ca73877efba064077",
+      "source": "kit",
+      "source_path": "kit/pyproject.toml"
+    },
+    ".pcb3d/kit/recipes/decoupling-mcu.json": {
+      "sha256": "193a4fb5f8172d7376ef1feb03cd7bcc6d936a2f9db127c8e11f8ce256c4956d",
+      "source": "kit",
+      "source_path": "kit/recipes/decoupling-mcu.json"
+    },
+    ".pcb3d/kit/recipes/esp32-c3-minimal.json": {
+      "sha256": "ba9c192d24218a3f909cbc25fdf2ab908d06a204bd23071b23d167a896c1d59e",
+      "source": "kit",
+      "source_path": "kit/recipes/esp32-c3-minimal.json"
+    },
+    ".pcb3d/kit/recipes/i2c-pullups.json": {
+      "sha256": "2fcc246b5fc1c6b1e406aae7a36d312d1862f4a0b28aac467010081730e19d1d",
+      "source": "kit",
+      "source_path": "kit/recipes/i2c-pullups.json"
+    },
+    ".pcb3d/kit/recipes/ldo-3v3-me6211.json": {
+      "sha256": "756ee3afb02d4ea2d08b59b2850d391dfd323ae228570006b86368dcb4d62592",
+      "source": "kit",
+      "source_path": "kit/recipes/ldo-3v3-me6211.json"
+    },
+    ".pcb3d/kit/recipes/led-indicator.json": {
+      "sha256": "562cad41c5e64b6178ca2e42cf724d012e244ff216dd6b869f0d455ab077d1ab",
+      "source": "kit",
+      "source_path": "kit/recipes/led-indicator.json"
+    },
+    ".pcb3d/kit/recipes/mosfet-low-side-switch.json": {
+      "sha256": "2b99dc7ea3d76959c305dece3334e406c6d000cab29cda8161e9ee19e85d33aa",
+      "source": "kit",
+      "source_path": "kit/recipes/mosfet-low-side-switch.json"
+    },
+    ".pcb3d/kit/recipes/reset-boot-buttons.json": {
+      "sha256": "54bbc6925915f4bbf5370f565129205b0d0b277995d3789a2923c4db398f08fc",
+      "source": "kit",
+      "source_path": "kit/recipes/reset-boot-buttons.json"
+    },
+    ".pcb3d/kit/recipes/swd-header.json": {
+      "sha256": "8a8462b6eb5067461dc22cf7fc16f163cb4f811ff68e37fbd093e996f18bd787",
+      "source": "kit",
+      "source_path": "kit/recipes/swd-header.json"
+    },
+    ".pcb3d/kit/recipes/usb-c-power-cc-5k1.json": {
+      "sha256": "3363fb47e58944e56df7d9bc382456de0eaab89845c6ef9ce68d0fb75adfca80",
+      "source": "kit",
+      "source_path": "kit/recipes/usb-c-power-cc-5k1.json"
+    },
+    ".pcb3d/kit/recipes/usb-uart-bridge-ch340c.json": {
+      "sha256": "067cf9f91186d650ca234fb2c91373012c63bae52ef733aed74ddd8a063c5b64",
+      "source": "kit",
+      "source_path": "kit/recipes/usb-uart-bridge-ch340c.json"
+    },
+    ".pcb3d/kit/rules/design-rules-defaults.yaml": {
+      "sha256": "b136b8db66331d6c7cdb2665a5e81eddb6eae3bfa248ba1a84dded5989e5b719",
+      "source": "kit",
+      "source_path": "kit/rules/design-rules-defaults.yaml"
+    },
+    ".pcb3d/kit/rules/fdm-defaults.yaml": {
+      "sha256": "42b2dbc6a70450745b44983c964d7840640b016c88a95c899effa9ac8282ba90",
+      "source": "kit",
+      "source_path": "kit/rules/fdm-defaults.yaml"
+    },
+    ".pcb3d/kit/rules/jlc-capabilities.yaml": {
+      "sha256": "6c1ff54447a3b8918233d8ae3da260e73fac3a9da695066b20d5150ef3239357",
+      "source": "kit",
+      "source_path": "kit/rules/jlc-capabilities.yaml"
+    },
+    ".pcb3d/kit/tools/calc/current_limit_resistor.py": {
+      "sha256": "f7184763f87ff1f2a516ac76986e146d125b2f740d0b42653b513348d6e9f10a",
+      "source": "kit",
+      "source_path": "kit/tools/calc/current_limit_resistor.py"
+    },
+    ".pcb3d/kit/tools/calc/led_resistor.py": {
+      "sha256": "ee1466f23aa25727d300eea436ed5f93162bc8ef3528dfa28ef4e42367d70ee9",
+      "source": "kit",
+      "source_path": "kit/tools/calc/led_resistor.py"
+    },
+    ".pcb3d/kit/tools/calc/rc_filter.py": {
+      "sha256": "b2e49413c072fa5ed2cd52e6c1e408ea9d4653a3043dccff1749b3c73591a67c",
+      "source": "kit",
+      "source_path": "kit/tools/calc/rc_filter.py"
+    },
+    ".pcb3d/kit/tools/calc/test_calc.py": {
+      "sha256": "e50d10dca20fa61820dde7aa5a13b4ed2bc2da33462015010dc96da237631978",
+      "source": "kit",
+      "source_path": "kit/tools/calc/test_calc.py"
+    },
+    ".pcb3d/kit/tools/calc/trace_width.py": {
+      "sha256": "292c0df3836d3ae8bf295839a70cb2e666bbb97224d739244c17f2d2b893733f",
+      "source": "kit",
+      "source_path": "kit/tools/calc/trace_width.py"
+    },
+    ".pcb3d/kit/tools/calc/vias.py": {
+      "sha256": "62736db5fb795d822aa780bc5e0b0d7275471d8be5060060905e7b83283d174f",
+      "source": "kit",
+      "source_path": "kit/tools/calc/vias.py"
+    },
+    ".pcb3d/kit/tools/calc/voltage_divider.py": {
+      "sha256": "790e9951219def4a878e0ff6855bcc6127bda9f26e9a7952520888266c58640d",
+      "source": "kit",
+      "source_path": "kit/tools/calc/voltage_divider.py"
+    },
+    ".pcb3d/kit/tools/enclosure/build.py": {
+      "sha256": "92598625683fc1d9f79551c35ef5c0af09cc5b81fbc2f95b66257a7a70ee1f20",
+      "source": "kit",
+      "source_path": "kit/tools/enclosure/build.py"
+    },
+    ".pcb3d/kit/tools/enclosure/check_fit.py": {
+      "sha256": "1705d49ffdc2392c7cd8ae240e19d4ffb8ea741620c26b4740873c270537a5f2",
+      "source": "kit",
+      "source_path": "kit/tools/enclosure/check_fit.py"
+    },
+    ".pcb3d/kit/tools/enclosure/check_mesh.py": {
+      "sha256": "7bcf62f9ab4f2e0a28a59a140b83c8b1539a1ea200e5baa440e11e9f2d627531",
+      "source": "kit",
+      "source_path": "kit/tools/enclosure/check_mesh.py"
+    },
+    ".pcb3d/kit/tools/enclosure/pcb3d_enclosure/__init__.py": {
+      "sha256": "7ccfd9ff018e5055d0d95fa41313976e073a51e9d55c0b493542e46b003e5b30",
+      "source": "kit",
+      "source_path": "kit/tools/enclosure/pcb3d_enclosure/__init__.py"
+    },
+    ".pcb3d/kit/tools/enclosure/render.py": {
+      "sha256": "155f92eb4bbdf13a960b5db1e6b53584e286893d1fc94b15f18b29cb8e9c04c8",
+      "source": "kit",
+      "source_path": "kit/tools/enclosure/render.py"
+    },
+    ".pcb3d/kit/tools/enclosure/slice_check.py": {
+      "sha256": "857f23a06643d2cef0c5fbbdc9c348e9405e349cc26ecc7d0abf3765553bbce1",
+      "source": "kit",
+      "source_path": "kit/tools/enclosure/slice_check.py"
+    },
+    ".pcb3d/kit/tools/enclosure/test_validate_board.py": {
+      "sha256": "ebbebe68f35144a5f4787eb8575074f68e740f149e646b60eeec4e7ae32d6683",
+      "source": "kit",
+      "source_path": "kit/tools/enclosure/test_validate_board.py"
+    },
+    ".pcb3d/kit/tools/enclosure/validate_board.py": {
+      "sha256": "b397e3ede17191af38814d0177152abd7c900fe65f462c7c8c17f5c7c7489706",
+      "source": "kit",
+      "source_path": "kit/tools/enclosure/validate_board.py"
+    },
+    ".pcb3d/kit/tools/lceda/lceda.mjs": {
+      "sha256": "2095dd0d83c7b15694b657ecd0f6dd2619d3fcaa64591d783ea20208409d53a3",
+      "source": "kit",
+      "source_path": "kit/tools/lceda/lceda.mjs"
+    },
+    ".pcb3d/kit/tools/lceda/lib/cli.mjs": {
+      "sha256": "12c0b33b590cfd9c1f694f480aeda37e99fdf12b8a81f1cb7d5319a84f46d2fa",
+      "source": "kit",
+      "source_path": "kit/tools/lceda/lib/cli.mjs"
+    },
+    ".pcb3d/kit/tools/lceda/lib/session.mjs": {
+      "sha256": "05afc76cd5bb91eefa8a3f2aea5bcb692b34b2bb58a6b0ad3dc123e1aa4ff8d1",
+      "source": "kit",
+      "source_path": "kit/tools/lceda/lib/session.mjs"
+    },
+    ".pcb3d/kit/tools/lceda/workers/.mimosa/hook-status/sess_044f3e15-cb80-4045-8575-25ab78bef51a-73bb86a95d.json": {
+      "sha256": "6954b5991c0dbce4a492e66f069cd8fa4cf79df0e0886b9bcba95f99b7515925",
+      "source": "kit",
+      "source_path": "kit/tools/lceda/workers/.mimosa/hook-status/sess_044f3e15-cb80-4045-8575-25ab78bef51a-73bb86a95d.json"
+    },
+    ".pcb3d/kit/tools/lceda/workers/_bare.js": {
+      "sha256": "01d6afcccd4e86d99028e092d025f2128312ba5f2e940e6f3718ce5ce63b164b",
+      "source": "kit",
+      "source_path": "kit/tools/lceda/workers/_bare.js"
+    },
+    ".pcb3d/kit/tools/lceda/workers/_context.js": {
+      "sha256": "ee762e3c0e6b4078b08178aecbc83266305244352706bfdf0abf077ae5d03020",
+      "source": "kit",
+      "source_path": "kit/tools/lceda/workers/_context.js"
+    },
+    ".pcb3d/kit/tools/lceda/workers/board-json.js": {
+      "sha256": "f7703aafa9fea396af35ef17964b6c085317d210ee4be13d3fcb498861fe2f9c",
+      "source": "kit",
+      "source_path": "kit/tools/lceda/workers/board-json.js"
+    },
+    ".pcb3d/kit/tools/lceda/workers/export.js": {
+      "sha256": "674afcb7960bb1f592bc5d36cbc907b4a0f595355fa270615f57319ea1ef2e76",
+      "source": "kit",
+      "source_path": "kit/tools/lceda/workers/export.js"
+    },
+    ".pcb3d/kit/tools/lceda/workers/part-lookup.js": {
+      "sha256": "8979c364bd39be309badbe4014955b1f36f3b789db8c345d6b7be3e0caf4949a",
+      "source": "kit",
+      "source_path": "kit/tools/lceda/workers/part-lookup.js"
+    },
+    ".pcb3d/kit/tools/lceda/workers/part-search.js": {
+      "sha256": "97ea5eada9ee1a49a5a470f594ab53030b3311f50048a14aa66cd782342419cf",
+      "source": "kit",
+      "source_path": "kit/tools/lceda/workers/part-search.js"
+    },
+    ".pcb3d/kit/tools/lceda/workers/pcb-autoroute.js": {
+      "sha256": "c46ba62bc26dd190e2bf1c4b7df65cf89512473150da4529655a7a75454da20a",
+      "source": "kit",
+      "source_path": "kit/tools/lceda/workers/pcb-autoroute.js"
+    },
+    ".pcb3d/kit/tools/lceda/workers/pcb-components.js": {
+      "sha256": "4726bbcbfc5ce72b0fefe5702ce1e699262ecc065bf2e503ca8996c5fe1df495",
+      "source": "kit",
+      "source_path": "kit/tools/lceda/workers/pcb-components.js"
+    },
+    ".pcb3d/kit/tools/lceda/workers/pcb-delete.js": {
+      "sha256": "5d03429fa4b31b859393e8203a6f4f3fe388831317f6f8989d7c7af950b0a587",
+      "source": "kit",
+      "source_path": "kit/tools/lceda/workers/pcb-delete.js"
+    },
+    ".pcb3d/kit/tools/lceda/workers/pcb-drc.js": {
+      "sha256": "56fa3732e83104ab7db392260d13cf120d85bbf336456f8dcc47f9cd57a41b17",
+      "source": "kit",
+      "source_path": "kit/tools/lceda/workers/pcb-drc.js"
+    },
+    ".pcb3d/kit/tools/lceda/workers/pcb-hole.js": {
+      "sha256": "7500847de3203109df1a7206272656a8ec3ee9a65202044cd69742f4c911d41c",
+      "source": "kit",
+      "source_path": "kit/tools/lceda/workers/pcb-hole.js"
+    },
+    ".pcb3d/kit/tools/lceda/workers/pcb-import.js": {
+      "sha256": "5b094c883021ad02ca7462f7a0f5305827c13d98f1c57f39794924f94c4e5414",
+      "source": "kit",
+      "source_path": "kit/tools/lceda/workers/pcb-import.js"
+    },
+    ".pcb3d/kit/tools/lceda/workers/pcb-outline.js": {
+      "sha256": "069f96759c81064e1cc17afa4a05f42d571472a305d9ac66f3e1b962c86a088e",
+      "source": "kit",
+      "source_path": "kit/tools/lceda/workers/pcb-outline.js"
+    },
+    ".pcb3d/kit/tools/lceda/workers/pcb-place.js": {
+      "sha256": "9a2a97f92c5f528c6c62bd11bd0b6b1299eef6b3152e0af9c60c31c7f382e11e",
+      "source": "kit",
+      "source_path": "kit/tools/lceda/workers/pcb-place.js"
+    },
+    ".pcb3d/kit/tools/lceda/workers/pcb-pour-rebuild.js": {
+      "sha256": "9b81e9612639d013867f978ae40d7de5ac95a3c040c72882d5af4e528eb8db86",
+      "source": "kit",
+      "source_path": "kit/tools/lceda/workers/pcb-pour-rebuild.js"
+    },
+    ".pcb3d/kit/tools/lceda/workers/pcb-pour.js": {
+      "sha256": "1bd04a6b338a5ee1c3dbd0523b9963aa7f1313cd34598332f84c5f092a36416b",
+      "source": "kit",
+      "source_path": "kit/tools/lceda/workers/pcb-pour.js"
+    },
+    ".pcb3d/kit/tools/lceda/workers/pcb-prune-stubs.js": {
+      "sha256": "7ac17b5b1228ef289fb3fe890c147bd6044205a68f5df128761ab714419b1928",
+      "source": "kit",
+      "source_path": "kit/tools/lceda/workers/pcb-prune-stubs.js"
+    },
+    ".pcb3d/kit/tools/lceda/workers/pcb-rules.js": {
+      "sha256": "fdda379f4011644a10b27eb97e2587ad31a4c464f90a8a32198097593d430f7f",
+      "source": "kit",
+      "source_path": "kit/tools/lceda/workers/pcb-rules.js"
+    },
+    ".pcb3d/kit/tools/lceda/workers/pcb-save.js": {
+      "sha256": "41e31ab0eb245d2f7ea0229751c0648eacfe1af3a127b9a18719523d8ae004fa",
+      "source": "kit",
+      "source_path": "kit/tools/lceda/workers/pcb-save.js"
+    },
+    ".pcb3d/kit/tools/lceda/workers/pcb-screenshot.js": {
+      "sha256": "48464d3cb44e95ab0f8b149e102acfa1d231e02470fa85e234fd2fab4f6b2007",
+      "source": "kit",
+      "source_path": "kit/tools/lceda/workers/pcb-screenshot.js"
+    },
+    ".pcb3d/kit/tools/lceda/workers/pcb-track.js": {
+      "sha256": "4b034ae6b0f51c09a5b18cbb8e2d2b7801b103aea05fe82136be3f5231855b45",
+      "source": "kit",
+      "source_path": "kit/tools/lceda/workers/pcb-track.js"
+    },
+    ".pcb3d/kit/tools/lceda/workers/pcb-via-resize.js": {
+      "sha256": "fcd011845136cfb45b1241f9ef1d7aff6306ad346e1c45a119bf7660604daf1f",
+      "source": "kit",
+      "source_path": "kit/tools/lceda/workers/pcb-via-resize.js"
+    },
+    ".pcb3d/kit/tools/lceda/workers/project-create.js": {
+      "sha256": "bf2c06a9f85b982e5eafab18baf5a20c0a90b318e83818e5b0129ae8bfedf470",
+      "source": "kit",
+      "source_path": "kit/tools/lceda/workers/project-create.js"
+    },
+    ".pcb3d/kit/tools/lceda/workers/project-info.js": {
+      "sha256": "9ccd98f6b3c05aaf56ccb1a9d5011f0fef8082538748c6e33e2c68f1eee8a47c",
+      "source": "kit",
+      "source_path": "kit/tools/lceda/workers/project-info.js"
+    },
+    ".pcb3d/kit/tools/lceda/workers/sch-drc.js": {
+      "sha256": "e988971baffc8f75a3f0af28f2750a05c484cba4b9dd6f12a7f3aa05cd59a061",
+      "source": "kit",
+      "source_path": "kit/tools/lceda/workers/sch-drc.js"
+    },
+    ".pcb3d/kit/tools/lceda/workers/sch-io.js": {
+      "sha256": "7b109f449f545db882e5fb3d784886fcc317ef54717674687b2956bdaf3c11cf",
+      "source": "kit",
+      "source_path": "kit/tools/lceda/workers/sch-io.js"
+    },
+    ".pcb3d/kit/tools/lceda/workers/sch-netflag.js": {
+      "sha256": "aa8937236d386f4393b645a88d8eab844a03d7d464ffd16f650599428717fd46",
+      "source": "kit",
+      "source_path": "kit/tools/lceda/workers/sch-netflag.js"
+    },
+    ".pcb3d/kit/tools/lceda/workers/sch-netlabel.js": {
+      "sha256": "8fa023a6f85846c9ea4282a65d5d2f024d05651cb5e9ab22d403b9c7f2da5eec",
+      "source": "kit",
+      "source_path": "kit/tools/lceda/workers/sch-netlabel.js"
+    },
+    ".pcb3d/kit/tools/lceda/workers/sch-pins.js": {
+      "sha256": "c6f4925b542ac72d1ea129275d6209fcd6be5223b5920bb2347fbba1b4129dff",
+      "source": "kit",
+      "source_path": "kit/tools/lceda/workers/sch-pins.js"
+    },
+    ".pcb3d/kit/tools/lceda/workers/sch-place.js": {
+      "sha256": "3225b7353a53966854759b5534e88846765ad2c95e93bdba3952c396a5f4837d",
+      "source": "kit",
+      "source_path": "kit/tools/lceda/workers/sch-place.js"
+    },
+    ".pcb3d/kit/tools/lceda/workers/sch-save.js": {
+      "sha256": "74b649e813b20aeab1c2d1653020d6a7ac5c93ee7a145d4a62ac6ea80aad9a59",
+      "source": "kit",
+      "source_path": "kit/tools/lceda/workers/sch-save.js"
+    },
+    ".pcb3d/kit/tools/lceda/workers/sch-wire.js": {
+      "sha256": "9086559ef143665901b7de8b456c6465930d3eea5238ba943e2826b6a661351a",
+      "source": "kit",
+      "source_path": "kit/tools/lceda/workers/sch-wire.js"
+    },
+    ".pcb3d/kit/tools/verify/_common.py": {
+      "sha256": "e94586055d00a99c3c35281f5e8fb662879601b5dab164381346bd7953837c60",
+      "source": "kit",
+      "source_path": "kit/tools/verify/_common.py"
+    },
+    ".pcb3d/kit/tools/verify/bom_check.py": {
+      "sha256": "74b44b0a015f11f1e0ae80dbbe6752c2748eb92154fedbc8286000b95dac82d3",
+      "source": "kit",
+      "source_path": "kit/tools/verify/bom_check.py"
+    },
+    ".pcb3d/kit/tools/verify/cpl_check.py": {
+      "sha256": "bda5e2e9e150ae767102082410892fbe6c7356a30d0073b43bebfed288a2cbd0",
+      "source": "kit",
+      "source_path": "kit/tools/verify/cpl_check.py"
+    },
+    ".pcb3d/kit/tools/verify/fab_package_check.py": {
+      "sha256": "821be4269e1ab808f0c47fe2f1174e239264a39084efe20b7a0f9c67e5178812",
+      "source": "kit",
+      "source_path": "kit/tools/verify/fab_package_check.py"
+    },
+    ".pcb3d/kit/tools/verify/gerber_check.py": {
+      "sha256": "000f502a3bd510035c2c7548ac1dbc9297ea0da905eba4cbec33a92cbb72b510",
+      "source": "kit",
+      "source_path": "kit/tools/verify/gerber_check.py"
+    },
+    ".pcb3d/kit/tools/verify/jlc_lint.py": {
+      "sha256": "d2c7cf3e500395879610b1c3bd88d4f73ffe60ff44bfcd9ff8816c9abcd14cda",
+      "source": "kit",
+      "source_path": "kit/tools/verify/jlc_lint.py"
+    },
+    ".pcb3d/kit/tools/verify/netlist_check.py": {
+      "sha256": "48da0985ded2ef5e866e13e4382e18bd58d52a95fff5bb33a0da677a70ff0533",
+      "source": "kit",
+      "source_path": "kit/tools/verify/netlist_check.py"
+    },
+    ".pcb3d/kit/tools/verify/run_all.py": {
+      "sha256": "dcd808aade0b03b31cb6707e238e0d201eb7745a082801faeb2f3194b24d4bc9",
+      "source": "kit",
+      "source_path": "kit/tools/verify/run_all.py"
+    },
+    ".pcb3d/kit/tools/verify/test_verify.py": {
+      "sha256": "7cb7ac5fbe7e7f2f0daa5244c47a874e978b1d563bf4c1e780f7fd05737f84bb",
+      "source": "kit",
+      "source_path": "kit/tools/verify/test_verify.py"
+    },
+    ".pcb3d/kit/uv.lock": {
+      "sha256": "bae8b7c14b49da39ad9498250fa5b1815f3e0ef24479596bae80ad42331a95e2",
+      "source": "kit",
+      "source_path": "kit/uv.lock"
+    },
+    ".agents/skills/3d-print-dfm/SKILL.md": {
+      "sha256": "d251ba2190cebd1417a396cb6df03378cf13fc9a2d155fb60fccc8d4d836854a",
+      "source": "skills",
+      "source_path": "skills/3d-print-dfm/SKILL.md"
+    },
+    ".claude/skills/3d-print-dfm/SKILL.md": {
+      "sha256": "d251ba2190cebd1417a396cb6df03378cf13fc9a2d155fb60fccc8d4d836854a",
+      "source": "skills",
+      "source_path": "skills/3d-print-dfm/SKILL.md"
+    },
+    ".agents/skills/3d-print-dfm/references/fdm-rules.md": {
+      "sha256": "a9bca70254d658358a21fe9d87dad0430d8c5ef634020d75a93ec25fc9796e59",
+      "source": "skills",
+      "source_path": "skills/3d-print-dfm/references/fdm-rules.md"
+    },
+    ".claude/skills/3d-print-dfm/references/fdm-rules.md": {
+      "sha256": "a9bca70254d658358a21fe9d87dad0430d8c5ef634020d75a93ec25fc9796e59",
+      "source": "skills",
+      "source_path": "skills/3d-print-dfm/references/fdm-rules.md"
+    },
+    ".agents/skills/3d-print-dfm/references/gates.md": {
+      "sha256": "6e52ea7adef427d28e99479db5f21c9a5e5e66a9572dbbb288f612be6f993cb0",
+      "source": "skills",
+      "source_path": "skills/3d-print-dfm/references/gates.md"
+    },
+    ".claude/skills/3d-print-dfm/references/gates.md": {
+      "sha256": "6e52ea7adef427d28e99479db5f21c9a5e5e66a9572dbbb288f612be6f993cb0",
+      "source": "skills",
+      "source_path": "skills/3d-print-dfm/references/gates.md"
+    },
+    ".agents/skills/3d-print-dfm/references/materials.md": {
+      "sha256": "18a4af7b4e906a6629fdcdd078eefdc43b7b1cf6729f816af89c00e12a73fd8b",
+      "source": "skills",
+      "source_path": "skills/3d-print-dfm/references/materials.md"
+    },
+    ".claude/skills/3d-print-dfm/references/materials.md": {
+      "sha256": "18a4af7b4e906a6629fdcdd078eefdc43b7b1cf6729f816af89c00e12a73fd8b",
+      "source": "skills",
+      "source_path": "skills/3d-print-dfm/references/materials.md"
+    },
+    ".agents/skills/3d-print-dfm/references/print-orientation.md": {
+      "sha256": "bb865191e6ef6920d7a478a729b94fa90a5a9a66bc821a61544a8c5d56a0cce1",
+      "source": "skills",
+      "source_path": "skills/3d-print-dfm/references/print-orientation.md"
+    },
+    ".claude/skills/3d-print-dfm/references/print-orientation.md": {
+      "sha256": "bb865191e6ef6920d7a478a729b94fa90a5a9a66bc821a61544a8c5d56a0cce1",
+      "source": "skills",
+      "source_path": "skills/3d-print-dfm/references/print-orientation.md"
+    },
+    ".agents/skills/3d-print-dfm/references/print-package.md": {
+      "sha256": "953845267bc8298b99f2b263d392f8f674487ef7eb3251ec5ba7aef1f9aef97d",
+      "source": "skills",
+      "source_path": "skills/3d-print-dfm/references/print-package.md"
+    },
+    ".claude/skills/3d-print-dfm/references/print-package.md": {
+      "sha256": "953845267bc8298b99f2b263d392f8f674487ef7eb3251ec5ba7aef1f9aef97d",
+      "source": "skills",
+      "source_path": "skills/3d-print-dfm/references/print-package.md"
+    },
+    ".agents/skills/board-interface/SKILL.md": {
+      "sha256": "b954e3ad7c58eca9b47b093dbe0dbf5f041a18ee84e2791c0414dbe4df544f61",
+      "source": "skills",
+      "source_path": "skills/board-interface/SKILL.md"
+    },
+    ".claude/skills/board-interface/SKILL.md": {
+      "sha256": "b954e3ad7c58eca9b47b093dbe0dbf5f041a18ee84e2791c0414dbe4df544f61",
+      "source": "skills",
+      "source_path": "skills/board-interface/SKILL.md"
+    },
+    ".agents/skills/board-interface/references/board-json-schema.md": {
+      "sha256": "d5a83fc963ddc82bf24d2e87e29685a9590d99b58fa0f1aae049deec1f7cdd1d",
+      "source": "skills",
+      "source_path": "skills/board-interface/references/board-json-schema.md"
+    },
+    ".claude/skills/board-interface/references/board-json-schema.md": {
+      "sha256": "d5a83fc963ddc82bf24d2e87e29685a9590d99b58fa0f1aae049deec1f7cdd1d",
+      "source": "skills",
+      "source_path": "skills/board-interface/references/board-json-schema.md"
+    },
+    ".agents/skills/board-interface/references/connectors-and-edges.md": {
+      "sha256": "1cabb4f30bde19cb7eacc5b3ef0992f4efd49b58a76a0e26b32ee64e9a96cb26",
+      "source": "skills",
+      "source_path": "skills/board-interface/references/connectors-and-edges.md"
+    },
+    ".claude/skills/board-interface/references/connectors-and-edges.md": {
+      "sha256": "1cabb4f30bde19cb7eacc5b3ef0992f4efd49b58a76a0e26b32ee64e9a96cb26",
+      "source": "skills",
+      "source_path": "skills/board-interface/references/connectors-and-edges.md"
+    },
+    ".agents/skills/board-interface/references/overlay.md": {
+      "sha256": "f34f2ca0975211d9a238fdba77048ca465671abc88e451ff00f590c2b9cd487d",
+      "source": "skills",
+      "source_path": "skills/board-interface/references/overlay.md"
+    },
+    ".claude/skills/board-interface/references/overlay.md": {
+      "sha256": "f34f2ca0975211d9a238fdba77048ca465671abc88e451ff00f590c2b9cd487d",
+      "source": "skills",
+      "source_path": "skills/board-interface/references/overlay.md"
+    },
+    ".agents/skills/board-interface/references/step-export-notes.md": {
+      "sha256": "9d186080acf0f967426d2d4dccf1bdf7f8152ec48826099e15871863e5f6f3f6",
+      "source": "skills",
+      "source_path": "skills/board-interface/references/step-export-notes.md"
+    },
+    ".claude/skills/board-interface/references/step-export-notes.md": {
+      "sha256": "9d186080acf0f967426d2d4dccf1bdf7f8152ec48826099e15871863e5f6f3f6",
+      "source": "skills",
+      "source_path": "skills/board-interface/references/step-export-notes.md"
+    },
+    ".agents/skills/design-review/SKILL.md": {
+      "sha256": "b1d30806757c19158049ba1373f1f2c8c55d0dd25f65cd67a8032f37ca40ecf5",
+      "source": "skills",
+      "source_path": "skills/design-review/SKILL.md"
+    },
+    ".claude/skills/design-review/SKILL.md": {
+      "sha256": "b1d30806757c19158049ba1373f1f2c8c55d0dd25f65cd67a8032f37ca40ecf5",
+      "source": "skills",
+      "source_path": "skills/design-review/SKILL.md"
+    },
+    ".agents/skills/design-review/references/drc-triage.md": {
+      "sha256": "a08bbfabb653162b5791755d88a4db84df95dd839e1fdadf63abf8db69c8cf1e",
+      "source": "skills",
+      "source_path": "skills/design-review/references/drc-triage.md"
+    },
+    ".claude/skills/design-review/references/drc-triage.md": {
+      "sha256": "a08bbfabb653162b5791755d88a4db84df95dd839e1fdadf63abf8db69c8cf1e",
+      "source": "skills",
+      "source_path": "skills/design-review/references/drc-triage.md"
+    },
+    ".agents/skills/design-review/references/pcb-review-checklist.md": {
+      "sha256": "4d7eb93c7320c23fc97bb73191c76d2a342e3fc3b526fac854d7af51c07c2f2c",
+      "source": "skills",
+      "source_path": "skills/design-review/references/pcb-review-checklist.md"
+    },
+    ".claude/skills/design-review/references/pcb-review-checklist.md": {
+      "sha256": "4d7eb93c7320c23fc97bb73191c76d2a342e3fc3b526fac854d7af51c07c2f2c",
+      "source": "skills",
+      "source_path": "skills/design-review/references/pcb-review-checklist.md"
+    },
+    ".agents/skills/design-review/references/report-template.md": {
+      "sha256": "0e997198a5336d128eca82e14b0825050cfb4f62c618c263c8cbc366351948fa",
+      "source": "skills",
+      "source_path": "skills/design-review/references/report-template.md"
+    },
+    ".claude/skills/design-review/references/report-template.md": {
+      "sha256": "0e997198a5336d128eca82e14b0825050cfb4f62c618c263c8cbc366351948fa",
+      "source": "skills",
+      "source_path": "skills/design-review/references/report-template.md"
+    },
+    ".agents/skills/design-review/references/schematic-review-checklist.md": {
+      "sha256": "151f056fe1cc68373f257e27129357c09073f1aca04252a8824bfdf7f25b583d",
+      "source": "skills",
+      "source_path": "skills/design-review/references/schematic-review-checklist.md"
+    },
+    ".claude/skills/design-review/references/schematic-review-checklist.md": {
+      "sha256": "151f056fe1cc68373f257e27129357c09073f1aca04252a8824bfdf7f25b583d",
+      "source": "skills",
+      "source_path": "skills/design-review/references/schematic-review-checklist.md"
+    },
+    ".agents/skills/enclosure-design/SKILL.md": {
+      "sha256": "d6052a2abbd029e638c4c61d745a32c9865d3990c9c6ece71ed524d5318e160a",
+      "source": "skills",
+      "source_path": "skills/enclosure-design/SKILL.md"
+    },
+    ".claude/skills/enclosure-design/SKILL.md": {
+      "sha256": "d6052a2abbd029e638c4c61d745a32c9865d3990c9c6ece71ed524d5318e160a",
+      "source": "skills",
+      "source_path": "skills/enclosure-design/SKILL.md"
+    },
+    ".agents/skills/enclosure-design/references/build123d-primer.md": {
+      "sha256": "a3225ebfea2c493d9da880a81f48a73ed401fd7d29abbb280b2799f64c9e4524",
+      "source": "skills",
+      "source_path": "skills/enclosure-design/references/build123d-primer.md"
+    },
+    ".claude/skills/enclosure-design/references/build123d-primer.md": {
+      "sha256": "a3225ebfea2c493d9da880a81f48a73ed401fd7d29abbb280b2799f64c9e4524",
+      "source": "skills",
+      "source_path": "skills/enclosure-design/references/build123d-primer.md"
+    },
+    ".agents/skills/enclosure-design/references/custom-scripts.md": {
+      "sha256": "07d24c29067748c02ce7cb5820c920f975519024e3bd516fbe58931ed5e6315c",
+      "source": "skills",
+      "source_path": "skills/enclosure-design/references/custom-scripts.md"
+    },
+    ".claude/skills/enclosure-design/references/custom-scripts.md": {
+      "sha256": "07d24c29067748c02ce7cb5820c920f975519024e3bd516fbe58931ed5e6315c",
+      "source": "skills",
+      "source_path": "skills/enclosure-design/references/custom-scripts.md"
+    },
+    ".agents/skills/enclosure-design/references/cutouts.md": {
+      "sha256": "a63c179accb3a5205e4188dbb6de301de357e75b731dfa8236a5e94e3309cbb2",
+      "source": "skills",
+      "source_path": "skills/enclosure-design/references/cutouts.md"
+    },
+    ".claude/skills/enclosure-design/references/cutouts.md": {
+      "sha256": "a63c179accb3a5205e4188dbb6de301de357e75b731dfa8236a5e94e3309cbb2",
+      "source": "skills",
+      "source_path": "skills/enclosure-design/references/cutouts.md"
+    },
+    ".agents/skills/enclosure-design/references/lid-joints.md": {
+      "sha256": "8e30328a13fc27bf6775e08df9b2c7b6cebda0f14c1ae2adc03a52ed77e30876",
+      "source": "skills",
+      "source_path": "skills/enclosure-design/references/lid-joints.md"
+    },
+    ".claude/skills/enclosure-design/references/lid-joints.md": {
+      "sha256": "8e30328a13fc27bf6775e08df9b2c7b6cebda0f14c1ae2adc03a52ed77e30876",
+      "source": "skills",
+      "source_path": "skills/enclosure-design/references/lid-joints.md"
+    },
+    ".agents/skills/enclosure-design/references/mounting.md": {
+      "sha256": "c3f4bbd60d573e62bb50aa2068e17fe8eda5374e4f80cecfed4b92d2e89d82e0",
+      "source": "skills",
+      "source_path": "skills/enclosure-design/references/mounting.md"
+    },
+    ".claude/skills/enclosure-design/references/mounting.md": {
+      "sha256": "c3f4bbd60d573e62bb50aa2068e17fe8eda5374e4f80cecfed4b92d2e89d82e0",
+      "source": "skills",
+      "source_path": "skills/enclosure-design/references/mounting.md"
+    },
+    ".agents/skills/enclosure-design/references/styles.md": {
+      "sha256": "0a2be89a82bca7fd61bf760437afee0f54cd8521d78e1bd9fc7e4a1ee8c7af05",
+      "source": "skills",
+      "source_path": "skills/enclosure-design/references/styles.md"
+    },
+    ".claude/skills/enclosure-design/references/styles.md": {
+      "sha256": "0a2be89a82bca7fd61bf760437afee0f54cd8521d78e1bd9fc7e4a1ee8c7af05",
+      "source": "skills",
+      "source_path": "skills/enclosure-design/references/styles.md"
+    },
+    ".agents/skills/enclosure-design/references/tolerances.md": {
+      "sha256": "d24a59cb4be795cfcc777359f408dce4fbfb905f8f42074b8bb6a2b4ac12f52f",
+      "source": "skills",
+      "source_path": "skills/enclosure-design/references/tolerances.md"
+    },
+    ".claude/skills/enclosure-design/references/tolerances.md": {
+      "sha256": "d24a59cb4be795cfcc777359f408dce4fbfb905f8f42074b8bb6a2b4ac12f52f",
+      "source": "skills",
+      "source_path": "skills/enclosure-design/references/tolerances.md"
+    },
+    ".agents/skills/enclosure-design/references/workflow.md": {
+      "sha256": "b83aaae663fb1a0ef55dec96cabe5d830aac031ec4970a4fa33899286f40a3d6",
+      "source": "skills",
+      "source_path": "skills/enclosure-design/references/workflow.md"
+    },
+    ".claude/skills/enclosure-design/references/workflow.md": {
+      "sha256": "b83aaae663fb1a0ef55dec96cabe5d830aac031ec4970a4fa33899286f40a3d6",
+      "source": "skills",
+      "source_path": "skills/enclosure-design/references/workflow.md"
+    },
+    ".agents/skills/fab-jlcpcb/SKILL.md": {
+      "sha256": "c25465f16c8e211b3d453e82f3c7298da6080962beb670facd8d8c0850b79bf8",
+      "source": "skills",
+      "source_path": "skills/fab-jlcpcb/SKILL.md"
+    },
+    ".claude/skills/fab-jlcpcb/SKILL.md": {
+      "sha256": "c25465f16c8e211b3d453e82f3c7298da6080962beb670facd8d8c0850b79bf8",
+      "source": "skills",
+      "source_path": "skills/fab-jlcpcb/SKILL.md"
+    },
+    ".agents/skills/fab-jlcpcb/references/dfm-checklist.md": {
+      "sha256": "ff45eccc233a3f89ff4a5941c78392c1e935dbbc38f04d1d02ca295b37bd353a",
+      "source": "skills",
+      "source_path": "skills/fab-jlcpcb/references/dfm-checklist.md"
+    },
+    ".claude/skills/fab-jlcpcb/references/dfm-checklist.md": {
+      "sha256": "ff45eccc233a3f89ff4a5941c78392c1e935dbbc38f04d1d02ca295b37bd353a",
+      "source": "skills",
+      "source_path": "skills/fab-jlcpcb/references/dfm-checklist.md"
+    },
+    ".agents/skills/fab-jlcpcb/references/jlc-capabilities.md": {
+      "sha256": "a1d1cb6a10616484d68c0b9106ad763cb917664191099087ec159064ab1176fc",
+      "source": "skills",
+      "source_path": "skills/fab-jlcpcb/references/jlc-capabilities.md"
+    },
+    ".claude/skills/fab-jlcpcb/references/jlc-capabilities.md": {
+      "sha256": "a1d1cb6a10616484d68c0b9106ad763cb917664191099087ec159064ab1176fc",
+      "source": "skills",
+      "source_path": "skills/fab-jlcpcb/references/jlc-capabilities.md"
+    },
+    ".agents/skills/fab-jlcpcb/references/order-package.md": {
+      "sha256": "f955345b56d7a8a7b8dde0ef1fa52f40b8ee303fc8063a8be14dcb4bd737030b",
+      "source": "skills",
+      "source_path": "skills/fab-jlcpcb/references/order-package.md"
+    },
+    ".claude/skills/fab-jlcpcb/references/order-package.md": {
+      "sha256": "f955345b56d7a8a7b8dde0ef1fa52f40b8ee303fc8063a8be14dcb4bd737030b",
+      "source": "skills",
+      "source_path": "skills/fab-jlcpcb/references/order-package.md"
+    },
+    ".agents/skills/hw-workflow/SKILL.md": {
+      "sha256": "28e9e3e00fa687063ed2d75adf83a003613d7ae26f7b16512d5074c700a8901e",
+      "source": "skills",
+      "source_path": "skills/hw-workflow/SKILL.md"
+    },
+    ".claude/skills/hw-workflow/SKILL.md": {
+      "sha256": "28e9e3e00fa687063ed2d75adf83a003613d7ae26f7b16512d5074c700a8901e",
+      "source": "skills",
+      "source_path": "skills/hw-workflow/SKILL.md"
+    },
+    ".agents/skills/hw-workflow/references/stages.md": {
+      "sha256": "790c15ddb0b943f8b75f695851de943d0243155eb903006337ad7832190c5149",
+      "source": "skills",
+      "source_path": "skills/hw-workflow/references/stages.md"
+    },
+    ".claude/skills/hw-workflow/references/stages.md": {
+      "sha256": "790c15ddb0b943f8b75f695851de943d0243155eb903006337ad7832190c5149",
+      "source": "skills",
+      "source_path": "skills/hw-workflow/references/stages.md"
+    },
+    ".agents/skills/lceda-cli/SKILL.md": {
+      "sha256": "7829dabcaeeb92f87bb17909cf7a3bc5b2c83a350dbb3a50f900e61659bcfdea",
+      "source": "skills",
+      "source_path": "skills/lceda-cli/SKILL.md"
+    },
+    ".claude/skills/lceda-cli/SKILL.md": {
+      "sha256": "7829dabcaeeb92f87bb17909cf7a3bc5b2c83a350dbb3a50f900e61659bcfdea",
+      "source": "skills",
+      "source_path": "skills/lceda-cli/SKILL.md"
+    },
+    ".agents/skills/lceda-cli/references/commands.md": {
+      "sha256": "95a5d203758137b8d344b2981f061e820804251d4c6981f844761fa74a4377ea",
+      "source": "skills",
+      "source_path": "skills/lceda-cli/references/commands.md"
+    },
+    ".claude/skills/lceda-cli/references/commands.md": {
+      "sha256": "95a5d203758137b8d344b2981f061e820804251d4c6981f844761fa74a4377ea",
+      "source": "skills",
+      "source_path": "skills/lceda-cli/references/commands.md"
+    },
+    ".agents/skills/lceda-cli/references/pitfalls.md": {
+      "sha256": "3843b8ef06ad45c41bb7d1493eb1e8499a0e09299ea201510c1ec221038679a4",
+      "source": "skills",
+      "source_path": "skills/lceda-cli/references/pitfalls.md"
+    },
+    ".claude/skills/lceda-cli/references/pitfalls.md": {
+      "sha256": "3843b8ef06ad45c41bb7d1493eb1e8499a0e09299ea201510c1ec221038679a4",
+      "source": "skills",
+      "source_path": "skills/lceda-cli/references/pitfalls.md"
+    },
+    ".agents/skills/lceda-cli/references/workers.md": {
+      "sha256": "fb6aa18246498ebe49cbe033597801cf0f51fc00b3d3fe12f89c52f4118acd29",
+      "source": "skills",
+      "source_path": "skills/lceda-cli/references/workers.md"
+    },
+    ".claude/skills/lceda-cli/references/workers.md": {
+      "sha256": "fb6aa18246498ebe49cbe033597801cf0f51fc00b3d3fe12f89c52f4118acd29",
+      "source": "skills",
+      "source_path": "skills/lceda-cli/references/workers.md"
+    },
+    ".agents/skills/pcb-layout-routing/SKILL.md": {
+      "sha256": "1fb9668cd1c250d908375e49d343ca7fca64f5f84ccca992fdfadc513d12790e",
+      "source": "skills",
+      "source_path": "skills/pcb-layout-routing/SKILL.md"
+    },
+    ".claude/skills/pcb-layout-routing/SKILL.md": {
+      "sha256": "1fb9668cd1c250d908375e49d343ca7fca64f5f84ccca992fdfadc513d12790e",
+      "source": "skills",
+      "source_path": "skills/pcb-layout-routing/SKILL.md"
+    },
+    ".agents/skills/pcb-layout-routing/references/jlc-design-rules.md": {
+      "sha256": "6e41dc33f4ee2526f87273df24734731ac58219afca790bea05320f532acbaec",
+      "source": "skills",
+      "source_path": "skills/pcb-layout-routing/references/jlc-design-rules.md"
+    },
+    ".claude/skills/pcb-layout-routing/references/jlc-design-rules.md": {
+      "sha256": "6e41dc33f4ee2526f87273df24734731ac58219afca790bea05320f532acbaec",
+      "source": "skills",
+      "source_path": "skills/pcb-layout-routing/references/jlc-design-rules.md"
+    },
+    ".agents/skills/pcb-layout-routing/references/pcb-acceptance.md": {
+      "sha256": "2471f146b9104ba7ecdaf0d4cad78e6da4fdeb1a8254bf0b1e92b95dc17c318e",
+      "source": "skills",
+      "source_path": "skills/pcb-layout-routing/references/pcb-acceptance.md"
+    },
+    ".claude/skills/pcb-layout-routing/references/pcb-acceptance.md": {
+      "sha256": "2471f146b9104ba7ecdaf0d4cad78e6da4fdeb1a8254bf0b1e92b95dc17c318e",
+      "source": "skills",
+      "source_path": "skills/pcb-layout-routing/references/pcb-acceptance.md"
+    },
+    ".agents/skills/pcb-layout-routing/references/placement.md": {
+      "sha256": "fd5b90d6f3bf98cc66a4c46be2cf13329f875d51ef25f82cbe3b3f2c407558ad",
+      "source": "skills",
+      "source_path": "skills/pcb-layout-routing/references/placement.md"
+    },
+    ".claude/skills/pcb-layout-routing/references/placement.md": {
+      "sha256": "fd5b90d6f3bf98cc66a4c46be2cf13329f875d51ef25f82cbe3b3f2c407558ad",
+      "source": "skills",
+      "source_path": "skills/pcb-layout-routing/references/placement.md"
+    },
+    ".agents/skills/pcb-layout-routing/references/routing.md": {
+      "sha256": "d5e150278ea3f87b91f226833c131cf201f96f0025419e831f3eede4ba4b403d",
+      "source": "skills",
+      "source_path": "skills/pcb-layout-routing/references/routing.md"
+    },
+    ".claude/skills/pcb-layout-routing/references/routing.md": {
+      "sha256": "d5e150278ea3f87b91f226833c131cf201f96f0025419e831f3eede4ba4b403d",
+      "source": "skills",
+      "source_path": "skills/pcb-layout-routing/references/routing.md"
+    },
+    ".agents/skills/pcb-layout-routing/references/stackup.md": {
+      "sha256": "9383ec2197e264414525566eaa977fdfcb5c49fb2611f11a8409a50df37b810b",
+      "source": "skills",
+      "source_path": "skills/pcb-layout-routing/references/stackup.md"
+    },
+    ".claude/skills/pcb-layout-routing/references/stackup.md": {
+      "sha256": "9383ec2197e264414525566eaa977fdfcb5c49fb2611f11a8409a50df37b810b",
+      "source": "skills",
+      "source_path": "skills/pcb-layout-routing/references/stackup.md"
+    },
+    ".agents/skills/schematic-design/SKILL.md": {
+      "sha256": "a19f2210ebf143dd78b9a642809958ba3b5e78b5f9237fab2f77eb02ad8a88e4",
+      "source": "skills",
+      "source_path": "skills/schematic-design/SKILL.md"
+    },
+    ".claude/skills/schematic-design/SKILL.md": {
+      "sha256": "a19f2210ebf143dd78b9a642809958ba3b5e78b5f9237fab2f77eb02ad8a88e4",
+      "source": "skills",
+      "source_path": "skills/schematic-design/SKILL.md"
+    },
+    ".agents/skills/schematic-design/references/acceptance.md": {
+      "sha256": "7065de320bda9de89bceb2340f4ad6d48a983ff33f876cb4e3c93e340f2a246a",
+      "source": "skills",
+      "source_path": "skills/schematic-design/references/acceptance.md"
+    },
+    ".claude/skills/schematic-design/references/acceptance.md": {
+      "sha256": "7065de320bda9de89bceb2340f4ad6d48a983ff33f876cb4e3c93e340f2a246a",
+      "source": "skills",
+      "source_path": "skills/schematic-design/references/acceptance.md"
+    },
+    ".agents/skills/schematic-design/references/interfaces.md": {
+      "sha256": "2ca788308694938a4658aa6083d0d88c2853f10eaef85ee5abb8415d8a86de33",
+      "source": "skills",
+      "source_path": "skills/schematic-design/references/interfaces.md"
+    },
+    ".claude/skills/schematic-design/references/interfaces.md": {
+      "sha256": "2ca788308694938a4658aa6083d0d88c2853f10eaef85ee5abb8415d8a86de33",
+      "source": "skills",
+      "source_path": "skills/schematic-design/references/interfaces.md"
+    },
+    ".agents/skills/schematic-design/references/net-naming.md": {
+      "sha256": "6ca11177246d07025aa36cb9e9fcb1130b201ddd692b8d455e8edc9ef296bc84",
+      "source": "skills",
+      "source_path": "skills/schematic-design/references/net-naming.md"
+    },
+    ".claude/skills/schematic-design/references/net-naming.md": {
+      "sha256": "6ca11177246d07025aa36cb9e9fcb1130b201ddd692b8d455e8edc9ef296bc84",
+      "source": "skills",
+      "source_path": "skills/schematic-design/references/net-naming.md"
+    },
+    ".agents/skills/schematic-design/references/part-selection.md": {
+      "sha256": "9b52f408c2d75286297a2e8cc11dcedd5c1097bd104ef30a0a8e96f9ea08a88c",
+      "source": "skills",
+      "source_path": "skills/schematic-design/references/part-selection.md"
+    },
+    ".claude/skills/schematic-design/references/part-selection.md": {
+      "sha256": "9b52f408c2d75286297a2e8cc11dcedd5c1097bd104ef30a0a8e96f9ea08a88c",
+      "source": "skills",
+      "source_path": "skills/schematic-design/references/part-selection.md"
+    },
+    ".agents/skills/schematic-design/references/power-and-decoupling.md": {
+      "sha256": "b27996871132ab85e3496e57e1b35f722f8bd1ef4fac0852aa3ba92a37b7a59a",
+      "source": "skills",
+      "source_path": "skills/schematic-design/references/power-and-decoupling.md"
+    },
+    ".claude/skills/schematic-design/references/power-and-decoupling.md": {
+      "sha256": "b27996871132ab85e3496e57e1b35f722f8bd1ef4fac0852aa3ba92a37b7a59a",
+      "source": "skills",
+      "source_path": "skills/schematic-design/references/power-and-decoupling.md"
+    },
+    ".agents/skills/schematic-design/references/wiring-source-api.md": {
+      "sha256": "dcef54d2217517295355ad959999b7b9e3aaea10dc7d21bf26f6bb6857342311",
+      "source": "skills",
+      "source_path": "skills/schematic-design/references/wiring-source-api.md"
+    },
+    ".claude/skills/schematic-design/references/wiring-source-api.md": {
+      "sha256": "dcef54d2217517295355ad959999b7b9e3aaea10dc7d21bf26f6bb6857342311",
+      "source": "skills",
+      "source_path": "skills/schematic-design/references/wiring-source-api.md"
+    }
+  }
+}

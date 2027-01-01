@@ -1,0 +1,31 @@
+{
+  "name": "esp32-c3-minimal",
+  "description": "Minimal working block for an ESP32-C3-MINI-1 castellated module: power + decoupling, EN RC, BOOT (GPIO9) strap, and the on-module USB pins (GPIO18/19) brought out as USB_DM/USB_DP.",
+  "parts": [
+    { "designator": "U1", "lcsc": "", "value": "ESP32-C3-MINI-1-N4", "note": "Espressif module with 4 MB flash (also -H4 variants; pick an in-stock JLC variant; antenna on module top edge)", "lcsc_confidence": "verify" },
+    { "designator": "C1", "lcsc": "", "value": "10uF/0805/X5R/6.3V", "note": "bulk on 3V3 near module VDD pads", "lcsc_confidence": "verify" },
+    { "designator": "C2", "lcsc": "", "value": "100nF/0402/X7R", "note": "HF decoupling at VDD pad", "lcsc_confidence": "verify" },
+    { "designator": "R1", "lcsc": "", "value": "10k/0402/1%", "note": "EN pull-up to 3V3 (required by Espressif design guide)", "lcsc_confidence": "verify" },
+    { "designator": "C3", "lcsc": "", "value": "1uF/0402/X7R", "note": "EN delay cap to GND for clean power-on reset", "lcsc_confidence": "verify" },
+    { "designator": "R2", "lcsc": "", "value": "10k/0402/1%", "note": "GPIO9/BOOT strap pull-up (run mode); reset-boot-buttons recipe adds a switch to GND", "lcsc_confidence": "verify" }
+  ],
+  "nets": [
+    { "name": "V3V3", "pins": ["U1.VDD3P3", "U1.VDD3P3_RTC", "U1.VDD3P3_CPU", "C1.1", "C2.1", "R1.1", "R2.2"] },
+    { "name": "GND", "pins": ["U1.GND", "C1.2", "C2.2", "C3.2"] },
+    { "name": "EN", "pins": ["U1.EN", "R1.2", "C3.1"] },
+    { "name": "BOOT", "pins": ["U1.GPIO9", "R2.1"] },
+    { "name": "USB_DP", "pins": ["U1.GPIO19"] },
+    { "name": "USB_DM", "pins": ["U1.GPIO18"] }
+  ],
+  "notes": [
+    "Pins are the MODULE PAD NAMES from the Espressif symbol (VDD3P3, VDD3P3_RTC, VDD3P3_CPU, EN, GND, GPIO9, GPIO18, GPIO19): resolve them to symbol pin numbers with `sch pins --designator U1` after placement; the module has several GND pads - add every one to the GND net.",
+    "USB wiring: GPIO19 = USB D+, GPIO18 = USB D- (check the datasheet table; do not swap). Connect straight to the USB-C receptacle D+/D- pins (24P part) - the C3 has a native USB-Serial/JTAG peripheral, no CH340 needed unless you want a dedicated console.",
+    "EN needs R1 (10 k to 3V3) + C3 (1 uF to GND); do not reset EN to GND with a big pull-down. Optional EN switch comes from the reset-boot-buttons recipe (switch shorts EN to GND).",
+    "Strapping pins: GPIO2, GPIO8, GPIO9. GPIO9/BOOT pulled HIGH = run mode, LOW at reset = download mode; leave GPIO2/GPIO8 per datasheet defaults (GPIO8 high = valid strap).",
+    "ANTENNA KEEPOUT: keep the module antenna edge overhanging the board edge or over a certified keep-out - no copper, traces, or enclosure plastic (metal) within the datasheet keep-out region; record it in enclosure/board.json keepouts.",
+    "Power: 3.3 V rail must supply ~350 mA peak (Wi-Fi TX); size the LDO/buck accordingly.",
+    "USB_DP/USB_DM have a single pin in this recipe until you add the connector - expect SHOWDANDLING warnings for them until then.",
+    "C-number not stated on purpose: search `part search --q ESP32-C3-MINI-1` and pick a real, in-stock result (ignore C99... pseudo numbers); verify JLC Part Class before committing."
+  ],
+  "source": "https://www.espressif.com/sites/default/files/documentation/esp32-c3-mini-1_datasheet_en.pdf"
+}

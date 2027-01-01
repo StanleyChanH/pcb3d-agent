@@ -1,0 +1,89 @@
+# pcb3d-agent adapter table — the machine-readable mirror of cli/lib/agents.mjs.
+# Keep the two in sync; cli/test/adapters.test.mjs asserts they agree.
+#
+# Fields per agent:
+#   skills_dirs  — project-relative directories where skill folders are installed
+#                  (the CLI always installs skills to BOTH .agents/skills and .claude/skills)
+#   commands_dir — where adapters/commands/*.md slash commands are copied
+#   mcp_path     — project-relative MCP config file for this agent (null = none)
+#   mcp_format   — how the `lceda-pro` stdio server is rendered into that file
+#   mcp_template — kit-root-relative adapter template with a literal <exe> placeholder
+#                  that the CLI substitutes at init time (null = generated in code)
+#   rules_dir    — where adapters/<agent>/rules/*.md are copied (null = no rules support)
+#
+# All MCP variants point the `lceda-pro` server at the detected LCEDA Pro executable
+# (`lceda-pro` = CN edition, `easyeda-pro` = international edition) with args ["--mcp", "stdio"].
+schema: pcb3d/agents.v1
+agents:
+  - id: claude-code
+    label: Claude Code
+    skills_dirs: [".claude/skills"]
+    commands_dir: ".claude/commands"
+    mcp_path: ".mcp.json"
+    mcp_format: mcpServers
+    mcp_template: "adapters/mcp/mcp.json"
+    rules_dir: null
+    notes: "Project MCP at .mcp.json ({\"mcpServers\": …}); instructions via CLAUDE.md @import of AGENTS.md."
+  - id: codex
+    label: Codex CLI
+    skills_dirs: [".agents/skills"]
+    commands_dir: ".agents/commands"
+    mcp_path: ".codex/config.toml"
+    mcp_format: codex-toml
+    mcp_template: "adapters/codex/config.toml"
+    rules_dir: null
+    notes: "MCP is a [mcp_servers.lceda-pro] TOML table appended to .codex/config.toml (idempotent; existing file preserved)."
+  - id: antigravity
+    label: Antigravity
+    skills_dirs: [".agents/skills"]
+    commands_dir: ".agents/commands"
+    mcp_path: ".agents/mcp_config.json"
+    mcp_format: mcpServers
+    mcp_template: "adapters/antigravity/mcp_config.json"
+    rules_dir: ".agents/rules"
+    notes: "Rules carry trigger: always_on / model_decision frontmatter; workflow + evidence rules installed by init."
+  - id: zcode
+    label: ZCode
+    skills_dirs: [".agents/skills"]
+    commands_dir: ".agents/commands"
+    mcp_path: ".zcode/config.json"
+    mcp_format: zcode
+    mcp_template: "adapters/zcode/config.json"
+    rules_dir: null
+    notes: "Workspace config uses nested mcp.servers with type:\"stdio\" (strict schema — unknown keys are dropped). .agents/* are the workspace-scoped fallbacks ZCode scans."
+  - id: cursor
+    label: Cursor
+    skills_dirs: [".agents/skills"]
+    commands_dir: ".agents/commands"
+    mcp_path: ".cursor/mcp.json"
+    mcp_format: mcpServers
+    mcp_template: "adapters/mcp/mcp.json"
+    rules_dir: null
+    notes: "Same {\"mcpServers\": …} shape as Claude Code."
+  - id: gemini-cli
+    label: Gemini CLI
+    skills_dirs: [".agents/skills"]
+    commands_dir: ".agents/commands"
+    mcp_path: ".gemini/settings.json"
+    mcp_format: mcpServers
+    mcp_template: "adapters/gemini/settings.json"
+    rules_dir: null
+    notes: "MCP merged into .gemini/settings.json mcpServers; existing settings keys preserved."
+  - id: copilot
+    label: GitHub Copilot
+    skills_dirs: [".agents/skills"]
+    commands_dir: ".agents/commands"
+    mcp_path: ".vscode/mcp.json"
+    mcp_format: vscode
+    mcp_template: "adapters/mcp/mcp.json"
+    rules_dir: null
+    notes: "VS Code format {\"servers\": {…}} in .vscode/mcp.json (assumption: interactive VS Code Copilot; the Copilot coding agent instead uses .github/mcp.json with mcpServers)."
+  - id: opencode
+    label: OpenCode
+    skills_dirs: [".agents/skills"]
+    commands_dir: ".agents/commands"
+    mcp_path: "opencode.json"
+    mcp_format: opencode
+    mcp_template: null
+    rules_dir: null
+    notes: "opencode.json with {\"mcp\": {\"lceda-pro\": {\"type\": \"local\", \"command\": [exe, \"--mcp\", \"stdio\"], \"enabled\": true}}} — OpenCode uses a command array, not a string + args."

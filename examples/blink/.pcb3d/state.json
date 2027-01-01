@@ -1,0 +1,104 @@
+{
+  "schema": "pcb3d/state.v1",
+  "project": "blink",
+  "stages": {
+    "spec": {
+      "status": "passed",
+      "evidence": [
+        "docs/spec.md",
+        "docs/spec-nets.json"
+      ],
+      "at": "2027-01-01T16:06:21.372Z"
+    },
+    "schematic": {
+      "status": "passed",
+      "evidence": [
+        ".pcb3d/evidence/sch-drc.json",
+        "hardware/exports/netlist.net",
+        ".pcb3d/evidence/netlist.json"
+      ],
+      "at": "2027-01-01T16:06:21.507Z"
+    },
+    "schematic-review": {
+      "status": "passed",
+      "evidence": [
+        "docs/review/schematic-review.md"
+      ],
+      "at": "2027-01-01T16:06:21.615Z"
+    },
+    "pcb-placement": {
+      "status": "passed",
+      "evidence": [
+        ".pcb3d/evidence/pcb-drc.json",
+        "hardware/exports/pcb.png"
+      ],
+      "at": "2027-01-01T16:06:21.725Z"
+    },
+    "pcb-routing": {
+      "status": "passed",
+      "evidence": [
+        ".pcb3d/evidence/pcb-drc.json"
+      ],
+      "at": "2027-01-01T16:06:21.835Z"
+    },
+    "pcb-drc": {
+      "status": "passed",
+      "evidence": [
+        ".pcb3d/evidence/pcb-drc.json",
+        "docs/review/pcb-review.md"
+      ],
+      "at": "2027-01-01T16:06:21.948Z"
+    },
+    "fab-export": {
+      "status": "passed",
+      "evidence": [
+        "hardware/fab/blink_Gerber.zip",
+        "hardware/fab/blink_BOM.xlsx",
+        "hardware/fab/blink_CPL.xlsx",
+        "hardware/fab/FABRICATION.md"
+      ],
+      "at": "2027-01-01T16:06:22.046Z"
+    },
+    "fab-verify": {
+      "status": "passed",
+      "evidence": [
+        ".pcb3d/evidence/verify-report.json"
+      ],
+      "at": "2027-01-01T16:06:22.148Z"
+    },
+    "board-interface": {
+      "status": "passed",
+      "evidence": [
+        "enclosure/board.json",
+        "hardware/exports/blink.step"
+      ],
+      "at": "2027-01-01T16:06:22.246Z"
+    },
+    "enclosure-design": {
+      "status": "passed",
+      "evidence": [
+        "enclosure/design.yaml",
+        "enclosure/build/manifest.json",
+        "enclosure/build/body.step",
+        "enclosure/build/lid.step"
+      ],
+      "at": "2027-01-01T16:06:22.343Z"
+    },
+    "enclosure-verify": {
+      "status": "passed",
+      "evidence": [
+        "enclosure/checks/fit.json",
+        "enclosure/checks/mesh.json"
+      ],
+      "at": "2027-01-01T16:06:22.445Z"
+    },
+    "print-package": {
+      "status": "passed",
+      "evidence": [
+        "enclosure/PRINT.md",
+        "enclosure/build/manifest.json"
+      ],
+      "at": "2027-01-01T16:06:22.544Z"
+    }
+  }
+}

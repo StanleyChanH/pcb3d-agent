@@ -1,0 +1,22 @@
+{
+  "name": "swd-header",
+  "description": "4-pin debug header for Cortex-M SWD (VCC, SWDIO, SWCLK, GND) on a 2.54 mm pin header; optionally extendable to 5/6 pins with NRST and a key pin.",
+  "parts": [
+    { "designator": "J1", "lcsc": "", "value": "pin header 1x4, 2.54mm", "note": "or 2x3 2.54 mm (ARM 10-pin subset) or TC2050 footprint; pick an in-stock JLC Basic header", "lcsc_confidence": "verify" }
+  ],
+  "nets": [
+    { "name": "V3V3", "pins": ["J1.1"] },
+    { "name": "SWDIO", "pins": ["J1.2"] },
+    { "name": "SWCLK", "pins": ["J1.3"] },
+    { "name": "GND", "pins": ["J1.4"] }
+  ],
+  "notes": [
+    "Pin order (standard hobby practice, not an Arm standard): 1 = VCC (target rail), 2 = SWDIO, 3 = SWCLK, 4 = GND. State the order in FABRICATION.md/docs so the next person does not have to probe it.",
+    "ESP32-C3 does NOT use SWD: its debug port is JTAG (GPIO4-7 + GPIO10) or the built-in USB-Serial/JTAG. Use this recipe for Cortex-M targets (STM32, nRF52, RP2040).",
+    "Add NRST as pin 5 and leave pin 6 as NC/KEY for a 6-pin variant; NRST to the MCU reset net (10 k pull-up + 100 nF recommended).",
+    "SWDIO/SWCLK traces: short, no series resistors needed below ~10 cm; add a 10 k pull-up on SWCLK only if the probe requires it (most do not).",
+    "Each net is a single pin in this recipe until connected to the MCU - expect SHOWDANDLING warnings until then.",
+    "Mechanical: put the header at the board edge inside the enclosure; record it in enclosure/board.json connectors so the enclosure gets a cutout (or a lid hole for pogo pins)."
+  ],
+  "source": "https://developer.arm.com/documentation/ihi0031/latest/"
+}

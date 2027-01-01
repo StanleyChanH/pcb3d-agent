@@ -1,0 +1,57 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  node:
+    name: Node 22 — CLI tests + skill lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: npm test
+        run: npm test
+      - name: npm run lint:skills
+        run: npm run lint:skills
+      - name: CLI smoke (init a scratch project, status, sync --check)
+        shell: bash
+        run: |
+          node cli/index.mjs init "$RUNNER_TEMP/demo" --name demo --no-git
+          ( cd "$RUNNER_TEMP/demo" && node "$GITHUB_WORKSPACE/cli/index.mjs" status && node "$GITHUB_WORKSPACE/cli/index.mjs" sync --check )
+
+  python:
+    name: Python 3.12 — kit tool tests (stdlib gates)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: verify / calc / board tests
+        run: python -m unittest kit.tools.verify.test_verify kit.tools.calc.test_calc kit.tools.enclosure.test_validate_board
+
+  python-uv:
+    name: Python 3.12 (uv) — full verify suite on examples/blink
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - name: Sync the kit environment
+        run: uv sync --project kit
+      - name: run_all.py on the golden example (all 9 gates incl. enclosure)
+        run: |
+          uv run --project kit python kit/tools/verify/run_all.py --project examples/blink --out "$RUNNER_TEMP/verify-report.json"
+          python - <<'EOF'
+          import json, os
+          r = json.load(open(os.path.join(os.environ["RUNNER_TEMP"], "verify-report.json")))
+          assert r["ok"], r["summary"]
+          assert "enclosure" in r["gates"], r["gates"]
+          print("gates:", ", ".join(r["gates"]))
+          EOF

@@ -1,0 +1,38 @@
+# snap-fit-clamshell.yaml -- tool-free recipe: two printed halves, snap lid, no hardware.
+# Copy to enclosure/design.yaml and adjust. Schema: docs/CONTRACTS.md section 5.
+# Best for: small consumer-style devices, mass assembly, no screwdriver at hand.
+
+style: clamshell          # two halves meet at a parting line around the perimeter
+wall: 2.0                 # snap beams need >= 1.6 mm walls around them
+floor: 1.6
+lid: 1.6
+clearance: 0.4            # 0.3-0.5 loose fit; snaps need more room than screws
+clearance_top: 1.5
+board_standoff: 0.0       # board is NOT on standoffs: it slides into edge slots/rails
+
+mounting:
+  type: snap_in           # board held by printed cantilever clips; no metal hardware
+                          # clip starting geometry: beam 1.2-1.6 mm thick, 4-8 mm long,
+                          # catch 0.4-0.6 mm, lead-in 30-45 deg, root fillet >= 0.5 mm
+
+lid_joint:
+  type: lip_snap          # hooks on the lid, catches inside the body wall
+  lip_height: 2.0
+  lip_clearance: 0.15     # snaps want a tighter slip than screw lips (0.1-0.2)
+
+cutouts: auto
+
+manual_cutouts:
+  - part: body            # example: LED viewing window in the front face (y = 0 edge)
+    face: front
+    shape: circle
+    center: [24.0, 3.0]   # [along-edge board coord, height above floor] (see cutouts.md)
+    size: 3.0             # circle diameter
+    depth: null           # through the wall
+
+feet: { enabled: false, height: 0.0, diameter: 0.0 }  # flat bottom is fine
+
+text: { content: "sensor node", size: 3.0, depth: 0.5, face: lid }
+
+# Hardware needed: none. Print each half open-side-down; clips flex along Z, so
+# verify the clip direction survives layer shear (see 3d-print-dfm skill).

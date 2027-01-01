@@ -1,0 +1,21 @@
+{
+  "state": "passed",
+  "strictPassed": true,
+  "violationCount": 0,
+  "violations": [],
+  "placement": {
+    "outlineBBox_mil": {
+      "minX": 2000,
+      "minY": 2000,
+      "maxX": 3181,
+      "maxY": 3181
+    },
+    "outlineCurved": false,
+    "componentsOutsideOutline": [],
+    "outlineFound": true
+  },
+  "semantics": "Gate: strictPassed === true AND placement.componentsOutsideOutline.length === 0. Units: mil.",
+  "gate": {
+    "passed": true
+  }
+}

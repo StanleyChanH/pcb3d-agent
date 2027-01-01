@@ -1,0 +1,13 @@
+{
+  "schema": "pcb3d/board-overlay.v1",
+  "components": {
+    "SW1": { "height": 3.4, "height_source": "property" },
+    "U1": { "height": 2.9, "height_source": "property" }
+  },
+  "connectors": {
+    "J1": { "size": [9.0, 3.3], "depth": 7.2 }
+  },
+  "keepouts": [
+    { "name": "antenna", "bbox": { "min": [13.5, 9.0], "max": [17.5, 19.0] } }
+  ]
+}

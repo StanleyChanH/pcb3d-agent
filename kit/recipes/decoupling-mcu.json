@@ -1,0 +1,23 @@
+{
+  "name": "decoupling-mcu",
+  "description": "Standard MCU/SoC decoupling set on a 3.3 V rail: 100 nF per power pin pair, 1 uF mid-frequency, 10 uF bulk - placed, not just wired.",
+  "parts": [
+    { "designator": "C1", "lcsc": "", "value": "100nF/0402/X7R/16V", "note": "HF decoupling at VDD pin #1 (or the analog VDD pin); any JLC Basic 100 nF 0402", "lcsc_confidence": "verify" },
+    { "designator": "C2", "lcsc": "", "value": "100nF/0402/X7R/16V", "note": "HF decoupling at VDD pin #2 (or digital VDD); same part as C1", "lcsc_confidence": "verify" },
+    { "designator": "C3", "lcsc": "", "value": "10uF/0805/X5R/6.3V", "note": "bulk charge reservoir near the rail entry point", "lcsc_confidence": "verify" },
+    { "designator": "C4", "lcsc": "", "value": "1uF/0402/X5R/6.3V", "note": "mid-frequency bridge; also fine as the only cap on small MCUs with one VDD pin", "lcsc_confidence": "verify" }
+  ],
+  "nets": [
+    { "name": "V3V3", "pins": ["C1.1", "C2.1", "C3.1", "C4.1"] },
+    { "name": "GND", "pins": ["C1.2", "C2.2", "C3.2", "C4.2"] }
+  ],
+  "notes": [
+    "One 100 nF PER VDD/VSS PAIR of the MCU. Two pairs -> two C1/C2-class caps; a QFN with 4 VDD pins needs 4. Duplicate C2 as C5, C6... rather than oversizing one cap.",
+    "Placement is part of the schematic's intent: each 100 nF lands within ~2 mm of its VDD pin with a via to the ground plane right at the cap pad - the PCB skill enforces this at placement review.",
+    "X7R/X5R only (no Y5V); DC-bias derating means a '10 uF' 0805 X5R at 3.3 V delivers ~5-6 uF - budget accordingly for the bulk cap.",
+    "Add one cap per extra rail (VDDA gets its own 100 nF + optional ferrite from the digital 3V3; VBAT gets 100 nF).",
+    "Wiring only declares intent: this recipe creates no geometry. The PCB stage routes cap -> pin shortest-first; see skills/pcb-layout-routing references/placement.md.",
+    "For Wi-Fi/BLE MCUs (ESP32-C3) size the bulk for ~350 mA TX bursts: 10 uF minimum, 22 uF preferred at the module."
+  ],
+  "source": "https://www.espressif.com/sites/default/files/documentation/esp32-c3_hardware_design_guidelines_en.pdf"
+}

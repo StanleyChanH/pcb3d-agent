@@ -1,0 +1,37 @@
+# box-lid-heatset.yaml -- default recipe: box body + screwed lid, heat-set inserts.
+# Copy to enclosure/design.yaml and adjust. Schema: docs/CONTRACTS.md section 5.
+# Best for: dust-protected projects, anything that will be opened repeatedly.
+
+style: box_lid            # box_lid | clamshell | open_frame
+wall: 2.0                 # mm; multiples of 0.4 (nozzle line width); 1.6-2.4 structural
+floor: 1.6                # bottom face thickness
+lid: 1.6                  # lid plate thickness
+clearance: 0.5            # XY gap between board outline and inner wall (0.3-0.5)
+clearance_top: 2.0        # mm above the tallest component (or keepout height)
+board_standoff: 3.0       # space under the board (standoff bosses / rail height)
+
+mounting:
+  type: heat_set_m3       # heat_set_m3 | self_tap_m3 | snap_in | none
+  screw_clearance: 3.4    # through-hole diameter for the M3 screw in the LID
+
+lid_joint:
+  type: lip_screw_m3      # lip_screw_m3 | lip_snap | none
+  lip_height: 2.0         # lip depth entering the body wall
+  lip_clearance: 0.25     # per-face sliding clearance (0.2-0.3)
+
+cutouts: auto             # derive wall cutouts from enclosure/board.json connectors
+
+manual_cutouts: []        # extra openings; entry shape:
+                          # [{part: body|lid, face: top|bottom|left|right|front|back,
+                          #   shape: rect|circle, center: [x, y], size: [w, h] or d,
+                          #   depth: null (through) or mm}]
+                          # example: [{part: body, face: back, shape: circle,
+                          #            center: [15.0, 3.0], size: 6.0, depth: null}]
+
+feet: { enabled: true, height: 1.0, diameter: 8.0 }   # raised so the lid screws sit flat
+
+text: { content: "blink v1", size: 4.0, depth: 0.6, face: lid }
+# text size = cap height (mm); depth >= 0.4; keep strokes >= 0.8 mm (see fdm-defaults.yaml)
+
+# Hardware needed (record in PRINT.md): 4x M3 x 4 mm heat-set inserts,
+# 4x M3 x 8 mm screws (lid), 4x M3 x 6 mm screws + nuts or inserts (board).

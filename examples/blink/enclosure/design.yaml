@@ -1,0 +1,14 @@
+# blink — box + friction lid, PCB screwed onto standoffs from the top (self-tapping M3)
+style: box_lid
+wall: 2.0
+floor: 1.6
+lid: 1.6
+clearance: 0.5          # XY gap between board outline and inner wall
+clearance_top: 2.0      # above the tallest component
+board_standoff: 3.0
+mounting: { type: self_tap_m3 }
+lid_joint: { type: lip, lip_height: 2.0, lip_clearance: 0.25 }
+cutouts: auto           # USB-C opening derived from board.json connectors
+manual_cutouts: []
+feet: { enabled: true, height: 1.0, diameter: 8.0 }
+text: { content: "blink", size: 4.0, depth: 0.6, face: lid }

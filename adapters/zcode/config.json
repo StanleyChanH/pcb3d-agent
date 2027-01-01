@@ -1,0 +1,11 @@
+{
+  "mcp": {
+    "servers": {
+      "lceda-pro": {
+        "type": "stdio",
+        "command": "<exe>",
+        "args": ["--mcp", "stdio"]
+      }
+    }
+  }
+}

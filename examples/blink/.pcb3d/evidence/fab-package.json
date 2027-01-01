@@ -1,0 +1,20 @@
+{
+  "ok": true,
+  "dir": "examples\\blink\\hardware\\fab",
+  "missing": [],
+  "empty": [],
+  "naming": [],
+  "found": {
+    "gerber": [
+      "examples\\blink\\hardware\\fab\\blink_Gerber.zip"
+    ],
+    "bom": [
+      "examples\\blink\\hardware\\fab\\blink_BOM.xlsx"
+    ],
+    "cpl": [
+      "examples\\blink\\hardware\\fab\\blink_CPL.xlsx"
+    ]
+  },
+  "fabrication_notes": true,
+  "problems": []
+}

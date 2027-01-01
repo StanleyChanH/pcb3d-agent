@@ -1,0 +1,29 @@
+# open-frame-bracket.yaml -- minimal recipe: dev board on standoffs, no lid.
+# Copy to enclosure/design.yaml and adjust. Schema: docs/CONTRACTS.md section 5.
+# Best for: dev boards, prototypes, hot parts, anything needing frequent access.
+
+style: open_frame         # rails + standoffs only; maximum access and airflow
+wall: 2.4                 # the frame IS the structure: keep it stiff
+floor: 2.0                # base plate
+lid: 0.0                  # no lid
+clearance: 0.4
+clearance_top: 10.0       # room above for header shells, probes, dupont wires
+board_standoff: 4.5       # standoff height: heat-set insert + board + nut stack
+
+mounting:
+  type: heat_set_m3       # inserts in the base under every board mounting hole
+  screw_clearance: 3.4    # only relevant if a lid/brace exists
+
+lid_joint:
+  type: none              # nothing to join
+
+cutouts: auto             # still honours board.json connectors on the frame sides
+
+manual_cutouts: []
+
+feet: { enabled: true, height: 2.0, diameter: 10.0 }  # clearance for underside solder joints
+
+text: { content: "DEVKIT", size: 5.0, depth: 0.6, face: bottom }  # embossed into the base
+
+# Hardware needed: 4x M3 x 4 mm heat-set inserts (base), 4x M3 x 6 mm screws (board).
+# No supports needed anywhere if printed base-down (see 3d-print-dfm skill).

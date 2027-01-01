@@ -1,0 +1,40 @@
+{
+  "ok": true,
+  "file": "examples\\blink\\hardware\\exports\\netlist.net",
+  "components": 5,
+  "nets": 5,
+  "dangling_nets": [],
+  "missing_nets": [],
+  "unexpected_nets": [],
+  "pin_mismatches": [],
+  "expectation": "examples/blink/docs/spec-nets.json",
+  "net_pins": {
+    "GND": [
+      "D1-2",
+      "J1-13",
+      "J1-14",
+      "J1-A1B12",
+      "J1-B1A12",
+      "R1-2",
+      "R2-2"
+    ],
+    "VBUS": [
+      "J1-A4B9",
+      "J1-B4A9",
+      "R3-1"
+    ],
+    "CC1": [
+      "J1-A5",
+      "R1-1"
+    ],
+    "CC2": [
+      "J1-B5",
+      "R2-1"
+    ],
+    "LED_A": [
+      "D1-1",
+      "R3-2"
+    ]
+  },
+  "problems": []
+}

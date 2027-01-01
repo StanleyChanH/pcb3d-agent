@@ -1,0 +1,25 @@
+{
+  "name": "reset-boot-buttons",
+  "description": "RESET (EN) and BOOT (GPIO9) tactile buttons for ESP32-C3-class MCUs: EN switch shorts the RC-held EN node to GND, BOOT switch pulls GPIO9 to GND for download mode.",
+  "parts": [
+    { "designator": "SW1", "lcsc": "", "value": "tact switch SMD 2-pin (or 4-pin 6x6)", "note": "RESET button, EN to GND; any JLC Basic SMD tact switch", "lcsc_confidence": "verify" },
+    { "designator": "SW2", "lcsc": "", "value": "tact switch SMD 2-pin (or 4-pin 6x6)", "note": "BOOT button, GPIO9 to GND; same part as SW1", "lcsc_confidence": "verify" },
+    { "designator": "R1", "lcsc": "", "value": "10k/0402/1%", "note": "EN pull-up to 3V3 (pairs with the 1 uF EN cap from esp32-c3-minimal)", "lcsc_confidence": "verify" },
+    { "designator": "C1", "lcsc": "", "value": "1uF/0402/X7R", "note": "EN delay cap; skip only if esp32-c3-minimal's C3 is already instantiated on the same EN net", "lcsc_confidence": "verify" }
+  ],
+  "nets": [
+    { "name": "V3V3", "pins": ["R1.1"] },
+    { "name": "EN", "pins": ["R1.2", "SW1.1", "C1.1"] },
+    { "name": "GND", "pins": ["SW1.2", "C1.2", "SW2.2"] },
+    { "name": "BOOT", "pins": ["SW2.1"] }
+  ],
+  "notes": [
+    "Operation: press RESET = EN pulled to GND while held (RC gives a clean bounce-free reset on release). Press BOOT alone = download mode at next reset; press RESET and BOOT together, release RESET first, to enter the serial bootloader.",
+    "EN and BOOT have pull-ups elsewhere in the design (R2/R1 of esp32-c3-minimal). If you use THIS recipe alone, add 10 k pull-ups to both nets or the MCU will not leave reset.",
+    "4-pin tact switches: pins are paired internally - put the two connected pins on the same net or the button may short 3V3 to GND. Verify the symbol/footprint pairing with `sch pins` before wiring.",
+    "BOOT has a single pin in this recipe until joined to the MCU's GPIO9 (esp32-c3-minimal) - expect SHOWDANDLING until then.",
+    "Place buttons at the board edge reachable through the enclosure; record them in enclosure/board.json as kind=button so the enclosure skill adds cutouts.",
+    "For Cortex-M targets (STM32 etc.) use the same pattern on NRST and BOOT0 instead of EN/GPIO9."
+  ],
+  "source": "https://www.espressif.com/sites/default/files/documentation/esp32-c3_hardware_design_guidelines_en.pdf"
+}

@@ -1,0 +1,105 @@
+{
+  "page": "P1",
+  "schematic": "Schematic1",
+  "strictPassed": false,
+  "before": {
+    "errors": 0,
+    "warnings": 1,
+    "fatal": 0,
+    "rules": [
+      "CHECKFLOATPIN"
+    ],
+    "findings": [
+      {
+        "type": "warn",
+        "rule": "CHECKFLOATPIN",
+        "primitives": [
+          {
+            "primitiveId": "069e69893cec32ba-e12",
+            "designator": "J1",
+            "name": "B8"
+          },
+          {
+            "primitiveId": "069e69893cec32ba-e20",
+            "designator": "J1",
+            "name": "B7"
+          },
+          {
+            "primitiveId": "069e69893cec32ba-e24",
+            "designator": "J1",
+            "name": "A6"
+          },
+          {
+            "primitiveId": "069e69893cec32ba-e28",
+            "designator": "J1",
+            "name": "A7"
+          },
+          {
+            "primitiveId": "069e69893cec32ba-e32",
+            "designator": "J1",
+            "name": "B6"
+          },
+          {
+            "primitiveId": "069e69893cec32ba-e36",
+            "designator": "J1",
+            "name": "A8"
+          }
+        ]
+      }
+    ]
+  },
+  "after": {
+    "errors": 0,
+    "warnings": 1,
+    "fatal": 0,
+    "rules": [
+      "CHECKFLOATPIN"
+    ],
+    "findings": [
+      {
+        "type": "warn",
+        "rule": "CHECKFLOATPIN",
+        "primitives": [
+          {
+            "primitiveId": "069e69893cec32ba-e12",
+            "designator": "J1",
+            "name": "B8"
+          },
+          {
+            "primitiveId": "069e69893cec32ba-e20",
+            "designator": "J1",
+            "name": "B7"
+          },
+          {
+            "primitiveId": "069e69893cec32ba-e24",
+            "designator": "J1",
+            "name": "A6"
+          },
+          {
+            "primitiveId": "069e69893cec32ba-e28",
+            "designator": "J1",
+            "name": "A7"
+          },
+          {
+            "primitiveId": "069e69893cec32ba-e32",
+            "designator": "J1",
+            "name": "B6"
+          },
+          {
+            "primitiveId": "069e69893cec32ba-e36",
+            "designator": "J1",
+            "name": "A8"
+          }
+        ]
+      }
+    ],
+    "notes": [
+      {
+        "rule": "CHECKFLOATPIN",
+        "note": "Unconnected pin. Intentional NC pins may be left; everything else must be wired or marked no-connect."
+      }
+    ]
+  },
+  "healed": [],
+  "semantics": "strictPassed counts warnings as failures. Gate on after.errors === 0 and review warnings explicitly."
+}

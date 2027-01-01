@@ -1,0 +1,55 @@
+{
+  "schema": "pcb3d/verify-report.v1",
+  "ok": true,
+  "profile": "standard_2layer",
+  "failed_gates": [],
+  "gates": [
+    "board",
+    "bom",
+    "cpl",
+    "cross_check",
+    "enclosure",
+    "fab_package",
+    "gerber",
+    "jlc_lint",
+    "netlist"
+  ],
+  "summary": {
+    "bom": {
+      "ok": true,
+      "problems": []
+    },
+    "cpl": {
+      "ok": true,
+      "problems": []
+    },
+    "gerber": {
+      "ok": true,
+      "problems": []
+    },
+    "netlist": {
+      "ok": true,
+      "problems": []
+    },
+    "jlc_lint": {
+      "ok": true,
+      "problems": []
+    },
+    "fab_package": {
+      "ok": true,
+      "problems": []
+    },
+    "board": {
+      "ok": true,
+      "problems": []
+    },
+    "enclosure": {
+      "ok": true,
+      "problems": []
+    },
+    "cross_check": {
+      "ok": true,
+      "problems": []
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "ok": true,
+  "rules": {
+    "require_watertight": true,
+    "require_positive_volume": true,
+    "euler_number": 2,
+    "bbox_tolerance_mm": 0.05
+  },
+  "parts": [
+    {
+      "name": "body",
+      "file": "enclosure\\build\\body.stl",
+      "watertight": true,
+      "winding_consistent": true,
+      "volume_mm3": 4378.89,
+      "bbox": {
+        "min": [
+          -2.5,
+          -2.5,
+          -1.0
+        ],
+        "max": [
+          32.497,
+          22.49,
+          13.5
+        ]
+      },
+      "size": [
+        34.997,
+        24.99,
+        14.5
+      ],
+      "euler_number": 0,
+      "triangles": 3376,
+      "problems": [
+        {
+          "severity": "info",
+          "msg": "euler_number 0 != 2 (through-holes/genus; expected for parts with holes)"
+        }
+      ],
+      "manifest_bbox_deviation_mm": 0.0
+    },
+    {
+      "name": "lid",
+      "file": "enclosure\\build\\lid.stl",
+      "watertight": true,
+      "winding_consistent": true,
+      "volume_mm3": 1691.67,
+      "bbox": {
+        "min": [
+          -2.5,
+          -2.5,
+          11.5
+        ],
+        "max": [
+          32.497,
+          22.49,
+          15.1
+        ]
+      },
+      "size": [
+        34.997,
+        24.99,
+        3.6
+      ],
+      "euler_number": 2,
+      "triangles": 1704,
+      "problems": [],
+      "manifest_bbox_deviation_mm": 0.0
+    }
+  ]
+}

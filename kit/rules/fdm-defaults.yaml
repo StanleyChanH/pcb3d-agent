@@ -1,0 +1,61 @@
+# fdm-defaults.yaml -- machine-readable FDM design defaults.
+#
+# Consumed by kit/tools/enclosure/check_fit.py and check_mesh.py (pass with
+# --rules .pcb3d/kit/rules/fdm-defaults.yaml) and referenced by the
+# enclosure-design and 3d-print-dfm skills. Values are the numbers documented
+# in skills/3d-print-dfm/references/fdm-rules.md; change both together.
+schema: pcb3d/fdm-defaults.v1
+units: mm
+
+min_wall_mm: 0.8            # absolute minimum printable wall (~2 extrusion lines at 0.4 nozzle)
+structural_wall_mm: 1.6     # walls that carry screws, clips or drops; use multiples of 0.4
+max_overhang_deg: 45        # steepest unsupported overhang from vertical before supports are needed
+max_bridge_mm: 10           # longest unsupported horizontal span before sagging
+min_feature_mm: 0.8         # smallest wall, pin or gap the printer resolves reliably
+hole_oversize_mm: 0.3       # add to nominal hole diameter (FDM holes print 0.2-0.4 small)
+
+# Per-face fit clearances between printed parts (mm).
+clearance:
+  sliding: 0.25             # lids, lips, sliding fits (0.2-0.3)
+  loose: 0.4                # covers, generous fits, connector pockets (0.3-0.5)
+  press_interference: 0.08  # press/interference fits (0.05-0.1 interference)
+
+# PCB slot width per board thickness (board slides into printed slots/rails).
+pcb_slot_mm:
+  1.6: 1.95                 # 1.6 mm board -> 1.9-2.0 mm slot
+
+# Heat-set insert (brass, e.g. M3 x 4 mm) seating into a printed boss.
+heat_set_insert:
+  m3:
+    pilot_hole_mm: 4.2      # pilot hole 4.0-4.2 mm
+    boss_od_mm: 8.0         # boss outside diameter, >= 8 mm around a 4.2 mm pilot
+    depth_mm: 4.5           # blind depth = insert length (4.0) + 0.5 mm
+
+# Self-tapping M3 screw driven directly into a printed hole.
+self_tap:
+  m3:
+    hole_mm_pla: 2.9        # printed pilot 2.8-3.0 mm; PLA 2.9
+    hole_mm_petg: 2.8       # PETG is more creep-prone, use 2.8
+
+# Embossed text on a vertical face or top surface.
+text:
+  min_stroke_mm: 0.8        # minimum stroke width
+  min_depth_mm: 0.4         # minimum emboss (or engrave) depth
+
+# Fit-gate thresholds (check_fit.py).
+min_interference_mm3: 0.0   # MUST stay 0: any nonzero PCB-vs-part interference fails
+min_component_clearance_mm: 0.5   # minimum printed-part to component clearance
+
+# Mesh-gate thresholds (check_mesh.py).
+mesh:
+  require_watertight: true
+  require_positive_volume: true
+  euler_number: 2           # closed orientable genus-0 mesh; see gates.md for through-hole caveat
+
+# Generic references; verify specifics against your printer, slicer and material datasheets.
+sources:
+  - https://en.wikipedia.org/wiki/Fused_filament_fabrication     # process overview, shrinkage/warping
+  - https://en.wikipedia.org/wiki/Polyhole                       # polygonal compensation for printed holes
+  - https://en.wikipedia.org/wiki/Threaded_insert                # heat-set insert seating
+  - https://help.prusa3d.com/                                    # overhangs, bridges, tolerances knowledge base
+  - https://www.build123d.org/                                   # CAD library used by tools/enclosure

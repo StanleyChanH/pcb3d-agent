@@ -1,0 +1,46 @@
+{
+  "schema": "pcb3d/board.v1",
+  "units": "mm",
+  "source": {
+    "eda": "lceda-pro",
+    "version": "4.1.148",
+    "project": "blink",
+    "board": "Board1",
+    "exported_at": "2027-01-01T12:00:00Z",
+    "step": "hardware/exports/PCB.step"
+  },
+  "outline": { "closed": true, "points": [[0, 0], [30, 0], [30, 20], [0, 20]], "cutouts": [] },
+  "thickness": 1.6,
+  "mounting_holes": [
+    { "designator": "H1", "x": 2.5, "y": 2.5, "d": 3.2, "plated": false },
+    { "designator": "H2", "x": 27.5, "y": 2.5, "d": 3.2, "plated": false },
+    { "designator": "H3", "x": 27.5, "y": 17.5, "d": 3.2, "plated": false },
+    { "designator": "H4", "x": 2.5, "y": 17.5, "d": 3.2, "plated": false }
+  ],
+  "components": [
+    {
+      "designator": "J1", "lcsc": "C2765186", "footprint": "USB-C-16P-SMD",
+      "kind": "connector", "side": "top", "center": [15.0, 1.4], "rotation": 0,
+      "bbox": { "min": [11.0, -0.6], "max": [19.0, 7.0] },
+      "height": 3.26, "height_source": "3d-model"
+    },
+    {
+      "designator": "SW1", "lcsc": "C318884", "footprint": "BUTTON-6x6-4P",
+      "kind": "button", "side": "top", "center": [24.0, 15.0], "rotation": 0,
+      "bbox": { "min": [22.6, 13.6], "max": [25.4, 16.4] },
+      "height": 1.0, "height_source": "heuristic"
+    },
+    {
+      "designator": "U1", "lcsc": "C29440193", "footprint": "MCU-MOD-15x10",
+      "kind": "module", "side": "top", "center": [10.0, 14.0], "rotation": 0,
+      "bbox": { "min": [2.5, 9.0], "max": [17.5, 19.0] },
+      "height": 2.8, "height_source": "heuristic"
+    }
+  ],
+  "connectors": [
+    { "designator": "J1", "type": "usb-c", "edge": "bottom", "center": [15.0, 0.0], "size": [9.0, 3.3], "depth": 7.2 }
+  ],
+  "keepouts": [
+    { "name": "antenna", "bbox": { "min": [13.5, 9.0], "max": [17.5, 19.0] } }
+  ]
+}

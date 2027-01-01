@@ -1,0 +1,23 @@
+{
+  "name": "ldo-3v3-me6211",
+  "description": "3.3 V LDO power block around the ME6211C33 (500 mA, SOT-23-5, JLC Basic-friendly) with input/output ceramics and CE tied high for always-on operation.",
+  "parts": [
+    { "designator": "U1", "lcsc": "C82962", "value": "ME6211C33M5G", "note": "3.3 V fixed, 500 mA, SOT-23-5", "lcsc_confidence": "verify" },
+    { "designator": "C1", "lcsc": "", "value": "1uF/0603/X5R/6.3V", "note": "input cap; any JLC Basic 1 uF 0603 X5R in stock", "lcsc_confidence": "verify" },
+    { "designator": "C2", "lcsc": "", "value": "1uF/0603/X5R/6.3V", "note": "output cap; same part as C1", "lcsc_confidence": "verify" }
+  ],
+  "nets": [
+    { "name": "VIN_5V0", "pins": ["U1.1", "C1.1", "U1.3"] },
+    { "name": "GND", "pins": ["U1.2", "C1.2", "C2.2"] },
+    { "name": "V3V3", "pins": ["U1.4", "C2.1"] }
+  ],
+  "notes": [
+    "Datasheet SOT-23-5 pinout used here: 1 = VIN, 2 = GND(VSS), 3 = CE (chip enable), 4 = VOUT, 5 = NC.",
+    "CE tied to VIN (net VIN_5V0) = always on; drive CE from a GPIO instead if you need power gating.",
+    "ME6211 needs >= 1 uF X5R/X7R at input and output; verify the placed symbol's pin numbers with `node .pcb3d/kit/tools/lceda/lceda.mjs sch pins --designator U1` before wiring.",
+    "Dissipation = (VIN - 3.3 V) * I_out; check the SOT-23-5 thermal budget with python .pcb3d/kit/tools/calc/current_limit_resistor.py --vin <VIN> --vout 3.3 --current <I> (see its notes on LDO dissipation).",
+    "If the rail feeds an MCU, add the decoupling-mcu recipe on V3V3.",
+    "C-number C82962 is a common community reference for ME6211C33M5G: confirm with `part lookup --lcsc C82962` before placing; if lookup fails use `part search --q ME6211C33M5G` and ignore C99... pseudo results."
+  ],
+  "source": "https://www.lcsc.com/product-detail/C82962.html"
+}
